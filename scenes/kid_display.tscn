@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://mg6dgn0v1msf"]
+
+[ext_resource type="Script" uid="uid://djg2vig3xt5fc" path="res://scripts/kid_display.gd" id="1_kid"]
+
+[node name="KidDisplay" type="Control" unique_id=1291443469]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 260.0
+grow_horizontal = 2
+mouse_filter = 2
+script = ExtResource("1_kid")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=207239124]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.0509804, 0.0352941, 0.105882, 1)
+
+[node name="Floor" type="ColorRect" parent="." unique_id=917593394]
+layout_mode = 0
+offset_top = 205.0
+offset_right = 1280.0
+offset_bottom = 260.0
+mouse_filter = 2
+color = Color(0.101961, 0.0784314, 0.168627, 1)
+
+[node name="Moon" type="Polygon2D" parent="." unique_id=672672994]
+visible = false
+position = Vector2(76, 62)
+color = Color(0.937255, 0.886275, 0.537255, 0.8)
+polygon = PackedVector2Array(22, 0, 19, -11, 11, -19, 0, -22, -11, -19, -19, -11, -22, 0, -19, 11, -11, 19, 0, 22, 11, 19, 19, 11)
+
+[node name="Bed" type="Polygon2D" parent="." unique_id=1247014056]
+visible = false
+color = Color(0.254902, 0.223529, 0.470588, 1)
+polygon = PackedVector2Array(80, 178, 560, 178, 590, 226, 50, 226)
+
+[node name="Pillow" type="Polygon2D" parent="." unique_id=1935086420]
+visible = false
+color = Color(0.741176, 0.745098, 0.933333, 1)
+polygon = PackedVector2Array(120, 150, 274, 150, 290, 190, 105, 190)
+
+[node name="LightBeam" type="Polygon2D" parent="." unique_id=777289955]
+modulate = Color(1, 1, 1, 0)
+color = Color(0.454902, 0.921569, 1, 0.42)
+polygon = PackedVector2Array(900, 74, 900, 188, 305, 160, 305, 92)
+
+[node name="Kid" type="Node2D" parent="." unique_id=1045801497]
+position = Vector2(250, 118)
+
+[node name="Body" type="Polygon2D" parent="Kid" unique_id=1733127182]
+color = Color(0.27451, 0.65098, 0.913725, 1)
+polygon = PackedVector2Array(-72, 35, 82, 35, 115, 92, -105, 92)
+
+[node name="Head" type="Node2D" parent="Kid" unique_id=1693510842]
+
+[node name="Face" type="Polygon2D" parent="Kid/Head" unique_id=111448005]
+color = Color(0.960784, 0.721569, 0.545098, 1)
+polygon = PackedVector2Array(48, 0, 44, -19, 34, -34, 19, -44, 0, -48, -19, -44, -34, -34, -44, -19, -48, 0, -44, 19, -34, 34, -19, 44, 0, 48, 19, 44, 34, 34, 44, 19)
+
+[node name="Hair" type="Polygon2D" parent="Kid/Head" unique_id=1615758495]
+color = Color(0.145098, 0.0705882, 0.054902, 1)
+polygon = PackedVector2Array(-43, -12, -36, -39, -12, -52, 18, -49, 42, -29, 47, -9, 27, -23, 5, -16, -17, -26)
+
+[node name="LeftEye" type="Polygon2D" parent="Kid/Head" unique_id=1859416486]
+position = Vector2(-17, 2)
+color = Color(0.0705882, 0.0470588, 0.0941176, 1)
+polygon = PackedVector2Array(-8, -5, 8, -5, 8, 5, -8, 5)
+
+[node name="RightEye" type="Polygon2D" parent="Kid/Head" unique_id=449424457]
+position = Vector2(17, 2)
+color = Color(0.0705882, 0.0470588, 0.0941176, 1)
+polygon = PackedVector2Array(-8, -5, 8, -5, 8, 5, -8, 5)
+
+[node name="GameScreen" type="ColorRect" parent="." unique_id=522091968]
+layout_mode = 0
+offset_left = 900.0
+offset_top = 42.0
+offset_right = 1190.0
+offset_bottom = 204.0
+mouse_filter = 2
+color = Color(0.0823529, 0.0941176, 0.2, 1)
+
+[node name="InnerScreen" type="ColorRect" parent="GameScreen" unique_id=1479839407]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 280.0
+offset_bottom = 152.0
+mouse_filter = 2
+color = Color(0.156863, 0.184314, 0.419608, 1)
+
+[node name="ScreenFlash" type="ColorRect" parent="GameScreen" unique_id=767501687]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StateLabel" type="Label" parent="." unique_id=527151083]
+layout_mode = 0
+offset_left = 592.0
+offset_top = 64.0
+offset_right = 858.0
+offset_bottom = 113.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.352941, 1)
+theme_override_font_sizes/font_size = 28
+text = "AWAKE"
+horizontal_alignment = 1
+vertical_alignment = 1

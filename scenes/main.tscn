@@ -1,0 +1,116 @@
+[gd_scene format=3 uid="uid://d3tn2jye6vcps"]
+
+[ext_resource type="Script" uid="uid://01fy8a4efeye" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://8326vjwitdp3" path="res://scripts/arena_background.gd" id="2_arena"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="Script" uid="uid://dx3lcosiffhcx" path="res://scripts/wave_manager.gd" id="4_wave"]
+[ext_resource type="PackedScene" path="res://scenes/enemy.tscn" id="5_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/explosion.tscn" id="6_explosion"]
+[ext_resource type="PackedScene" uid="uid://mg6dgn0v1msf" path="res://scenes/kid_display.tscn" id="7_kid"]
+
+[node name="Main" type="Node2D" unique_id=2052922806]
+script = ExtResource("1_main")
+explosion_scene = ExtResource("6_explosion")
+
+[node name="ArenaBackground" type="Node2D" parent="." unique_id=458481374]
+script = ExtResource("2_arena")
+
+[node name="World" type="Node2D" parent="." unique_id=1453243041]
+
+[node name="Projectiles" type="Node2D" parent="World" unique_id=262259580]
+
+[node name="Enemies" type="Node2D" parent="World" unique_id=429203392]
+
+[node name="Effects" type="Node2D" parent="World" unique_id=1473252713]
+
+[node name="Player" parent="World" unique_id=897491477 instance=ExtResource("3_player")]
+position = Vector2(640, 500)
+
+[node name="WaveManager" type="Node" parent="." unique_id=1690005285]
+script = ExtResource("4_wave")
+enemy_scene = ExtResource("5_enemy")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1249321594]
+
+[node name="KidDisplay" parent="HUD" unique_id=1349560918 instance=ExtResource("7_kid")]
+
+[node name="GameplayFlash" type="ColorRect" parent="HUD" unique_id=258797858]
+modulate = Color(1, 1, 1, 0)
+offset_left = 20.0
+offset_top = 280.0
+offset_right = 1260.0
+offset_bottom = 700.0
+mouse_filter = 2
+
+[node name="ScoreLabel" type="Label" parent="HUD" unique_id=2103912309]
+offset_left = 42.0
+offset_top = 294.0
+offset_right = 260.0
+offset_bottom = 332.0
+theme_override_colors/font_color = Color(1, 0.901961, 0.372549, 1)
+theme_override_font_sizes/font_size = 22
+text = "SCORE 000000"
+
+[node name="WaveLabel" type="Label" parent="HUD" unique_id=212005227]
+offset_left = 1080.0
+offset_top = 294.0
+offset_right = 1238.0
+offset_bottom = 332.0
+theme_override_colors/font_color = Color(0.623529, 0.933333, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "WAVE 00"
+horizontal_alignment = 2
+
+[node name="HealthLabel" type="Label" parent="HUD" unique_id=1322571169]
+offset_left = 42.0
+offset_top = 656.0
+offset_right = 210.0
+offset_bottom = 690.0
+theme_override_colors/font_color = Color(0.384314, 0.905882, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "HP 5/5"
+
+[node name="SleepLabel" type="Label" parent="HUD" unique_id=802938423]
+offset_left = 1030.0
+offset_top = 656.0
+offset_right = 1238.0
+offset_bottom = 690.0
+theme_override_colors/font_color = Color(1, 0.521569, 0.698039, 1)
+theme_override_font_sizes/font_size = 20
+text = "SLEEP 012%"
+horizontal_alignment = 2
+
+[node name="AnnouncementLabel" type="Label" parent="HUD" unique_id=343719218]
+offset_left = 350.0
+offset_top = 334.0
+offset_right = 930.0
+offset_bottom = 390.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.168627, 0.0745098, 0.32549, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_font_sizes/font_size = 30
+text = "GET READY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameOverPanel" type="Panel" parent="HUD" unique_id=2093078732]
+process_mode = 3
+visible = false
+offset_left = 270.0
+offset_top = 365.0
+offset_right = 1010.0
+offset_bottom = 615.0
+
+[node name="GameOverLabel" type="Label" parent="HUD/GameOverPanel" unique_id=165739812]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.862745, 0.419608, 1)
+theme_override_font_sizes/font_size = 27
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,193 @@
+extends Node2D
+
+@export var explosion_scene: PackedScene
+
+@onready var player: TwinStickPlayer = $World/Player
+@onready var wave_manager: WaveManager = $WaveManager
+@onready var effects: Node2D = $World/Effects
+@onready var kid_display: KidDisplay = $HUD/KidDisplay
+@onready var score_label: Label = $HUD/ScoreLabel
+@onready var wave_label: Label = $HUD/WaveLabel
+@onready var health_label: Label = $HUD/HealthLabel
+@onready var sleep_label: Label = $HUD/SleepLabel
+@onready var announcement_label: Label = $HUD/AnnouncementLabel
+@onready var gameplay_flash: ColorRect = $HUD/GameplayFlash
+@onready var game_over_panel: Panel = $HUD/GameOverPanel
+@onready var game_over_label: Label = $HUD/GameOverPanel/GameOverLabel
+
+var score: int = 0
+var game_over: bool = false
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_ensure_input_actions()
+
+	player.health_changed.connect(_on_player_health_changed)
+	player.hit.connect(kid_display.on_player_hit)
+	player.died.connect(_on_player_died)
+
+	kid_display.sleepiness_changed.connect(_on_sleepiness_changed)
+	kid_display.fell_asleep.connect(_on_kid_fell_asleep)
+
+	wave_manager.wave_started.connect(_on_wave_started)
+	wave_manager.wave_cleared.connect(_on_wave_cleared)
+	wave_manager.enemy_destroyed.connect(_on_enemy_destroyed)
+
+	_on_player_health_changed(player.maximum_health, player.maximum_health)
+	_on_sleepiness_changed(kid_display.sleepiness, kid_display.maximum_sleepiness)
+	score_label.text = "SCORE 000000"
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if game_over and event.is_action_pressed(&"restart"):
+		get_tree().paused = false
+		get_tree().reload_current_scene()
+
+
+func _on_enemy_destroyed(
+	death_position: Vector2,
+	score_value: int,
+	wake_amount: float
+) -> void:
+	score += score_value
+	score_label.text = "SCORE %06d" % score
+	kid_display.apply_explosion_flash(wake_amount)
+	_spawn_explosion(death_position)
+	_flash_gameplay_screen()
+
+
+func _spawn_explosion(death_position: Vector2) -> void:
+	if explosion_scene == null:
+		return
+	var explosion := explosion_scene.instantiate()
+	effects.add_child(explosion)
+	explosion.global_position = death_position
+
+
+func _flash_gameplay_screen() -> void:
+	gameplay_flash.modulate.a = 0.22
+	var tween := create_tween()
+	tween.tween_property(gameplay_flash, "modulate:a", 0.0, 0.18)
+
+
+func _on_player_health_changed(current_health: int, maximum_health: int) -> void:
+	health_label.text = "HP %d/%d" % [current_health, maximum_health]
+
+
+func _on_sleepiness_changed(
+	current_sleepiness: float,
+	maximum_sleepiness: float
+) -> void:
+	sleep_label.text = "SLEEP %03d%%" % roundi(
+		current_sleepiness / maximum_sleepiness * 100.0
+	)
+
+
+func _on_wave_started(new_wave: int, enemy_count: int) -> void:
+	wave_label.text = "WAVE %02d" % new_wave
+	_show_announcement("WAVE %d  //  %d ENEMIES" % [new_wave, enemy_count])
+
+
+func _on_wave_cleared(cleared_wave: int) -> void:
+	_show_announcement("WAVE %d CLEAR" % cleared_wave)
+
+
+func _show_announcement(message: String) -> void:
+	announcement_label.text = message
+	announcement_label.modulate.a = 1.0
+	var tween := create_tween()
+	tween.tween_interval(0.8)
+	tween.tween_property(announcement_label, "modulate:a", 0.0, 0.35)
+
+
+func _on_player_died() -> void:
+	_end_game("THE GAME CHARACTER WAS DEFEATED")
+
+
+func _on_kid_fell_asleep() -> void:
+	_end_game("THE KID FELL ASLEEP")
+
+
+func _end_game(reason: String) -> void:
+	if game_over:
+		return
+	game_over = true
+	wave_manager.stop()
+	game_over_label.text = "%s\n\nFINAL SCORE: %06d\n\nPRESS R TO RESTART" % [
+		reason,
+		score
+	]
+	game_over_panel.visible = true
+	get_tree().paused = true
+
+
+func _ensure_input_actions() -> void:
+	_add_key_action(&"move_left", KEY_A)
+	_add_key_action(&"move_right", KEY_D)
+	_add_key_action(&"move_up", KEY_W)
+	_add_key_action(&"move_down", KEY_S)
+
+	_add_key_action(&"aim_left", KEY_LEFT)
+	_add_key_action(&"aim_right", KEY_RIGHT)
+	_add_key_action(&"aim_up", KEY_UP)
+	_add_key_action(&"aim_down", KEY_DOWN)
+
+	_add_key_action(&"shoot", KEY_SPACE)
+	_add_mouse_button_action(&"shoot", MOUSE_BUTTON_LEFT)
+	_add_key_action(&"restart", KEY_R)
+
+	_add_joy_axis_action(&"move_left", JOY_AXIS_LEFT_X, -1.0)
+	_add_joy_axis_action(&"move_right", JOY_AXIS_LEFT_X, 1.0)
+	_add_joy_axis_action(&"move_up", JOY_AXIS_LEFT_Y, -1.0)
+	_add_joy_axis_action(&"move_down", JOY_AXIS_LEFT_Y, 1.0)
+
+	_add_joy_axis_action(&"aim_left", JOY_AXIS_RIGHT_X, -1.0)
+	_add_joy_axis_action(&"aim_right", JOY_AXIS_RIGHT_X, 1.0)
+	_add_joy_axis_action(&"aim_up", JOY_AXIS_RIGHT_Y, -1.0)
+	_add_joy_axis_action(&"aim_down", JOY_AXIS_RIGHT_Y, 1.0)
+	_add_joy_axis_action(&"shoot", JOY_AXIS_TRIGGER_RIGHT, 1.0)
+	
+	_add_key_action(&"shoot", KEY_SPACE)
+	_add_mouse_button_action(&"shoot", MOUSE_BUTTON_LEFT)
+
+	_add_mouse_button_action(
+		&"charge_shot",
+		MOUSE_BUTTON_RIGHT
+	)
+
+	_add_key_action(&"restart", KEY_R)
+
+
+func _add_key_action(action: StringName, keycode: Key) -> void:
+	_ensure_action(action)
+	var event := InputEventKey.new()
+	event.physical_keycode = keycode
+	if not InputMap.action_has_event(action, event):
+		InputMap.action_add_event(action, event)
+
+
+func _add_mouse_button_action(action: StringName, button: MouseButton) -> void:
+	_ensure_action(action)
+	var event := InputEventMouseButton.new()
+	event.button_index = button
+	if not InputMap.action_has_event(action, event):
+		InputMap.action_add_event(action, event)
+
+
+func _add_joy_axis_action(
+	action: StringName,
+	axis: JoyAxis,
+	axis_value: float
+) -> void:
+	_ensure_action(action)
+	var event := InputEventJoypadMotion.new()
+	event.axis = axis
+	event.axis_value = axis_value
+	if not InputMap.action_has_event(action, event):
+		InputMap.action_add_event(action, event)
+
+
+func _ensure_action(action: StringName) -> void:
+	if not InputMap.has_action(action):
+		InputMap.add_action(action, 0.2)
