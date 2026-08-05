@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bn3iqsrprt41a"]
+
+[ext_resource type="PackedScene" uid="uid://4bs4xv6hdxpb" path="res://scenes/enemy.tscn" id="1_7omkc"]
+[ext_resource type="Script" uid="uid://b53er0djq4dvi" path="res://scripts/spread_shooter_enemy.gd" id="2_2t4o0"]
+[ext_resource type="PackedScene" uid="uid://clwthi1f4iu6j" path="res://scenes/enemy_bullet.tscn" id="3_8krqj"]
+
+[node name="SpreadShooterEnemy" unique_id=235920839 instance=ExtResource("1_7omkc")]
+script = ExtResource("2_2t4o0")
+projectile_scene = ExtResource("3_8krqj")
+projectile_parent_path = NodePath("../../Projectiles")
+preferred_distance = 280.0
+fire_cooldown = 2.0
+telegraph_duration = 0.4
+spread_angle_degrees = 18.0
+maximum_health = 3
+move_speed = 80.0
+score_value = 175
+wake_amount = 8.0
+
+[node name="Visual" parent="." index="0" unique_id=369437154]
+color = Color(0, 0.74537754, 0.40556723, 1)

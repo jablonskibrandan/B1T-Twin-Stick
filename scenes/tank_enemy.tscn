@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://j0kswmyx1cyu"]
+
+[ext_resource type="Script" uid="uid://dn4n65xe4wctk" path="res://scripts/enemy.gd" id="1_oyqd1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dmehe"]
+radius = 38.0
+
+[node name="TankEnemy" type="Area2D" unique_id=929128588]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_oyqd1")
+maximum_health = 8
+move_speed = 55.0
+score_value = 300
+wake_amount = 14.0
+
+[node name="Visual" type="Polygon2D" parent="." unique_id=1896683505]
+scale = Vector2(2, 2)
+color = Color(0, 0.14901961, 1, 1)
+polygon = PackedVector2Array(18, 0, 9, -18, -9, -18, -18, 0, -9, 18, 9, 18)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=458770106]
+shape = SubResource("CircleShape2D_dmehe")

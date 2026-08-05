@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://clwthi1f4iu6j"]
+
+[ext_resource type="Script" uid="uid://baugg4ex4s4c" path="res://scripts/enemy_bullet.gd" id="1_d2qol"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dmehe"]
+radius = 5.0
+
+[node name="EnemyBullet" type="Area2D" unique_id=1728433428]
+collision_layer = 9
+script = ExtResource("1_d2qol")
+
+[node name="Visual" type="Polygon2D" parent="." unique_id=1198383875]
+polygon = PackedVector2Array(10, 0, -6, -5, -6, 5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=387926756]
+shape = SubResource("CircleShape2D_dmehe")

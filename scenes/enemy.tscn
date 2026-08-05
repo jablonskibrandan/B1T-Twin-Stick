@@ -1,24 +1,22 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://4bs4xv6hdxpb"]
 
-[ext_resource type="Script" path="res://scripts/enemy.gd" id="1_enemy"]
+[ext_resource type="Script" uid="uid://dn4n65xe4wctk" path="res://scripts/enemy.gd" id="1_enemy"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_enemy"]
 radius = 17.0
 
-[node name="Enemy" type="Area2D"]
+[node name="Enemy" type="Area2D" unique_id=686068258]
 collision_layer = 2
 collision_mask = 0
 monitoring = false
-monitorable = true
 script = ExtResource("1_enemy")
 
-[node name="Visual" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(18, 0, 9, -16, -9, -16, -18, 0, -9, 16, 9, 16)
+[node name="Visual" type="Polygon2D" parent="." unique_id=369437154]
 color = Color(1, 0.364706, 0.560784, 1)
+polygon = PackedVector2Array(18, 0, 9, -16, -9, -16, -18, 0, -9, 16, 9, 16)
 
-[node name="Eye" type="Polygon2D" parent="."]
+[node name="Eye" type="Polygon2D" parent="." unique_id=1813431022]
 polygon = PackedVector2Array(8, 0, -2, -5, -2, 5)
-color = Color(1, 1, 1, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2035070684]
 shape = SubResource("CircleShape2D_enemy")

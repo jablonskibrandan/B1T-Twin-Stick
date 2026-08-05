@@ -1,19 +1,46 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1785808026
-README.md::TextFile::-1::1785797643::0::1::::<><><>0<>0<><>::
-::res://scenes/::1785798421
-bullet.tscn::PackedScene::-1::1785797642::0::1::::<><><>0<>0<><>::res://scripts/bullet.gd
-enemy.tscn::PackedScene::-1::1785797642::0::1::::<><><>0<>0<><>::res://scripts/enemy.gd
-explosion.tscn::PackedScene::-1::1785797642::0::1::::<><><>0<>0<><>::res://scripts/explosion.gd
-kid_display.tscn::PackedScene::856540310725765657::1785798356::0::1::::<><><>0<>0<><>::uid://djg2vig3xt5fc::::res://scripts/kid_display.gd
-main.tscn::PackedScene::9164610897622195504::1785798421::0::1::::<><><>0<>0<><>::uid://01fy8a4efeye::::res://scripts/main.gd<>uid://8326vjwitdp3::::res://scripts/arena_background.gd<>res://scenes/player.tscn<>uid://dx3lcosiffhcx::::res://scripts/wave_manager.gd<>res://scenes/enemy.tscn<>res://scenes/explosion.tscn<>uid://mg6dgn0v1msf::::res://scenes/kid_display.tscn
-player.tscn::PackedScene::-1::1785797642::0::1::::<><><>0<>0<><>::res://scripts/player.gd<>res://scenes/bullet.tscn
-::res://scripts/::1785798532
-arena_background.gd::GDScript::2375730253489102270::1785798532::0::1::::<>Node2D<><>0<>0<><>::
-bullet.gd::GDScript::8544637999369620000::1785797643::0::1::::PlayerBullet<>Area2D<><>0<>0<><>::
-enemy.gd::GDScript::8132430265210842456::1785797642::0::1::::ChaserEnemy<>Area2D<><>0<>0<><>::
-explosion.gd::GDScript::5033067109967861764::1785797642::0::1::::ArcadeExplosion<>Node2D<><>0<>0<><>::
-kid_display.gd::GDScript::7805025201581987500::1785797642::0::1::::KidDisplay<>Control<><>0<>0<><>::
-main.gd::GDScript::1808743091167642956::1785797642::0::1::::<>Node2D<><>0<>0<><>::
-player.gd::GDScript::5084369431977781167::1785797642::0::1::::TwinStickPlayer<>CharacterBody2D<><>0<>0<><>::
-wave_manager.gd::GDScript::8832080253879713903::1785797642::0::1::::WaveManager<>Node<><>0<>0<><>::
+::res://::1785894065
+README.md::TextFile::-1::1785810873::0::1::::<><><>0<>0<><>::
+::res://art/::1785882437
+::res://art/animations/::1785882429
+::res://art/animations/eyes_closing/::1785882384
+Eyes Closing1.png::CompressedTexture2D::7140897263077588084::1785881398::1785882384::1::::<><><>0<>0<>8556cf88b1582dca7290a3958224c18a<>res://.godot/imported/Eyes Closing1.png-ac93436b73b12865b26bfc8e74634bcd.ctex::
+Eyes Closing2.png::CompressedTexture2D::9082731524964456731::1785881398::1785882384::1::::<><><>0<>0<>59a335fab8bd9d77259de4e88e99ab96<>res://.godot/imported/Eyes Closing2.png-3e95aa912bbc8af3e54e128c7589cb0e.ctex::
+Eyes Closing3.png::CompressedTexture2D::6159600040035125719::1785881398::1785882384::1::::<><><>0<>0<>ee23f14825fde10ae104b0ce64a8b5ed<>res://.godot/imported/Eyes Closing3.png-fad9aa38f024d7e441c4545de4480737.ctex::
+Eyes Closing4.png::CompressedTexture2D::1870710138893487374::1785881398::1785882384::1::::<><><>0<>0<>d51e6bd3a245edbf8f0f5f92a826663b<>res://.godot/imported/Eyes Closing4.png-a296a80b9a40a9eaa43ba2d09aeb5740.ctex::
+Eyes Closing5.png::CompressedTexture2D::4138301647208971706::1785881398::1785882384::1::::<><><>0<>0<>6f3e2c4093e93173caeedee6fb9fbf94<>res://.godot/imported/Eyes Closing5.png-1f21f70881f77e536bbb9f832f25cee2.ctex::
+Eyes Closing6.png::CompressedTexture2D::5231588785138862947::1785881398::1785882384::1::::<><><>0<>0<>4bef646bbeba1a6f402dc1020c22e491<>res://.godot/imported/Eyes Closing6.png-92b85a9735e2d9307066457e07cbf6b9.ctex::
+Eyes Closing7.png::CompressedTexture2D::454685583661875077::1785881398::1785882384::1::::<><><>0<>0<>dd0be3252f50ad84b98d04ffef7f3eee<>res://.godot/imported/Eyes Closing7.png-20fc7b2a68ae8f559fab15bc8a68ee2e.ctex::
+Eyes Closing8.png::CompressedTexture2D::88290891223838981::1785881398::1785882384::1::::<><><>0<>0<>381145de33f4c41194423bca58e05d7a<>res://.godot/imported/Eyes Closing8.png-3462e1cfb54c54231aadf0eff196d13a.ctex::
+::res://art/animations/eyes_looking_up/::1785882418
+Eyes Looking Up1.png::CompressedTexture2D::7409986310774829262::1785881398::1785882418::1::::<><><>0<>0<>21cb1e9bc621a1f76c52865b1d05c345<>res://.godot/imported/Eyes Looking Up1.png-547473901397924c919eb496261de2c1.ctex::
+Eyes Looking Up2.png::CompressedTexture2D::2539024238098749258::1785881398::1785882418::1::::<><><>0<>0<>140f84ac0aa4b4acbaff22579eba03c1<>res://.godot/imported/Eyes Looking Up2.png-4fbd9baac94b7ae34425054625d85008.ctex::
+Eyes Looking Up3.png::CompressedTexture2D::8655264255271748269::1785881398::1785882418::1::::<><><>0<>0<>27d44f815ba37015591ee7ab1d3b840b<>res://.godot/imported/Eyes Looking Up3.png-4b3f900df56d09f730f8299511c17056.ctex::
+Eyes Looking Up4.png::CompressedTexture2D::1468082776408809511::1785881398::1785882418::1::::<><><>0<>0<>38b5364ebaf49d15d070dad4407ad5a0<>res://.godot/imported/Eyes Looking Up4.png-cc6c7e78d9bffe35c83407f919466be8.ctex::
+::res://art/animations/eyes_turning_to_side/::1785882438
+Eyes Turning to Side1.png::CompressedTexture2D::2418558687847837457::1785881398::1785882438::1::::<><><>0<>0<>ab2e1c721f3acc7ad8d0602feafd9144<>res://.godot/imported/Eyes Turning to Side1.png-a693c7cc315842b5ca0e8cd7bb0b7c1d.ctex::
+Eyes Turning to Side2.png::CompressedTexture2D::3852285903719561234::1785881398::1785882438::1::::<><><>0<>0<>f26e4392969806b53e945e35fb966658<>res://.godot/imported/Eyes Turning to Side2.png-8a2bacb148331b5a9a8fc7f768ac3bcb.ctex::
+Eyes Turning to Side3.png::CompressedTexture2D::8743215835297015207::1785881398::1785882438::1::::<><><>0<>0<>b272e4ab0fce53214b87c03ea9404e55<>res://.godot/imported/Eyes Turning to Side3.png-215de0f7f9f7cc1a87b2f2c351b28bcc.ctex::
+Eyes Turning to Side4.png::CompressedTexture2D::512293587571458813::1785881398::1785882438::1::::<><><>0<>0<>4d95bf40092f7d1ed5dfcc5ec9071acd<>res://.godot/imported/Eyes Turning to Side4.png-53f5deac6001670b580ba791a1c1be00.ctex::
+Eyes Turning to Side5.png::CompressedTexture2D::3875806511254030872::1785881398::1785882438::1::::<><><>0<>0<>0ce6170d331031fc43305ca4ee1b0076<>res://.godot/imported/Eyes Turning to Side5.png-913162cc44be6b92e52f7cf94a6048db.ctex::
+Eyes Turning to Side6.png::CompressedTexture2D::568343030371813789::1785881398::1785882438::1::::<><><>0<>0<>6ea18b247c80e5e9df5f05427ed362e8<>res://.godot/imported/Eyes Turning to Side6.png-f7707c2795a41924ac1eb0b87774e4a5.ctex::
+Eyes Turning to Side7.png::CompressedTexture2D::1957566029035922506::1785881398::1785882438::1::::<><><>0<>0<>f863f4ce76def05f31143ff52830123f<>res://.godot/imported/Eyes Turning to Side7.png-c987e6eb65b556aa0cfd0fd21eeb5fab.ctex::
+::res://scenes/::1785894295
+bullet.tscn::PackedScene::-1::1785810873::0::1::::<><><>0<>0<><>::res://scripts/bullet.gd
+enemy.tscn::PackedScene::-1::1785810873::0::1::::<><><>0<>0<><>::res://scripts/enemy.gd
+explosion.tscn::PackedScene::-1::1785810873::0::1::::<><><>0<>0<><>::res://scripts/explosion.gd
+kid_display.tscn::PackedScene::856540310725765657::1785887449::0::1::::<><><>0<>0<><>::uid://djg2vig3xt5fc::::res://scripts/kid_display.gd<>uid://c80dsga5j1t1u::::res://art/animations/eyes_closing/Eyes Closing1.png<>uid://d2n0i47xv3x20::::res://art/animations/eyes_closing/Eyes Closing2.png<>uid://ct00yh6fq0fa2::::res://art/animations/eyes_closing/Eyes Closing3.png<>uid://1wgk8amc6kck::::res://art/animations/eyes_closing/Eyes Closing4.png<>uid://by7vhuncurvio::::res://art/animations/eyes_closing/Eyes Closing5.png<>uid://cgshrdn2t0efr::::res://art/animations/eyes_closing/Eyes Closing6.png<>uid://gqiutsemo44h::::res://art/animations/eyes_closing/Eyes Closing7.png<>uid://bi1exvb6y0tl::::res://art/animations/eyes_closing/Eyes Closing8.png<>uid://ddtpnlciyaopy::::res://art/animations/eyes_looking_up/Eyes Looking Up1.png<>uid://bcf6mgeqh1dli::::res://art/animations/eyes_looking_up/Eyes Looking Up2.png<>uid://dvkw65ayhya82::::res://art/animations/eyes_looking_up/Eyes Looking Up3.png<>uid://u6fdx208ad6n::::res://art/animations/eyes_looking_up/Eyes Looking Up4.png
+main.tscn::PackedScene::9164610897622195504::1785812359::0::1::::<><><>0<>0<><>::uid://01fy8a4efeye::::res://scripts/main.gd<>uid://8326vjwitdp3::::res://scripts/arena_background.gd<>res://scenes/player.tscn<>uid://dx3lcosiffhcx::::res://scripts/wave_manager.gd<>res://scenes/enemy.tscn<>res://scenes/explosion.tscn<>uid://mg6dgn0v1msf::::res://scenes/kid_display.tscn<>uid://b3t2p5u30k02x::::res://scenes/upgrade_shop.tscn
+player.tscn::PackedScene::-1::1785810873::0::1::::<><><>0<>0<><>::res://scripts/player.gd<>res://scenes/bullet.tscn
+tank_enemy.tscn::PackedScene::683949525985305740::1785894295::0::1::::<><><>0<>0<><>::
+upgrade_shop.tscn::PackedScene::4392599236501027313::1785812067::0::1::::<><><>0<>0<><>::uid://ux3dpnqi8ig::::res://scripts/upgrade_shop.gd
+::res://scripts/::1785812002
+arena_background.gd::GDScript::2375730253489102270::1785810873::0::1::::<>Node2D<><>0<>0<><>::
+bullet.gd::GDScript::8544637999369620000::1785810873::0::1::::PlayerBullet<>Area2D<><>0<>0<><>::
+enemy.gd::GDScript::8132430265210842456::1785810873::0::1::::ChaserEnemy<>Area2D<><>0<>0<><>::
+explosion.gd::GDScript::5033067109967861764::1785810873::0::1::::ArcadeExplosion<>Node2D<><>0<>0<><>::
+kid_display.gd::GDScript::7805025201581987500::1785810873::0::1::::KidDisplay<>Control<><>0<>0<><>::
+main.gd::GDScript::1808743091167642956::1785810873::0::1::::<>Node2D<><>0<>0<><>::
+player.gd::GDScript::5084369431977781167::1785810873::0::1::::TwinStickPlayer<>CharacterBody2D<><>0<>0<><>::
+upgrade_shop.gd::GDScript::42734229498672698::1785812001::0::1::::UpgradeShop<>Control<><>0<>0<><>::
+wave_manager.gd::GDScript::8832080253879713903::1785811522::0::1::::WaveManager<>Node<><>0<>0<><>::

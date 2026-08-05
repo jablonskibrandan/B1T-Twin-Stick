@@ -1,5 +1,9 @@
+res://scripts/wave_manager.gd
+res://scenes/spread_shooter_enemy.tscn
+res://scripts/spread_shooter_enemy.gd
 res://scenes/main.tscn
-res://scripts/bullet.gd
-res://scripts/player.gd
-res://scripts/main.gd
-res://scripts/kid_display.gd
+res://scenes/kid_display.tscn
+res://scenes/enemy.tscn
+res://scenes/tank_enemy.tscn
+res://scripts/enemy_bullet.gd
+res://scenes/enemy_bullet.tscn

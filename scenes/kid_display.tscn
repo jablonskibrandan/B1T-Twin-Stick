@@ -1,6 +1,80 @@
 [gd_scene format=3 uid="uid://mg6dgn0v1msf"]
 
 [ext_resource type="Script" uid="uid://djg2vig3xt5fc" path="res://scripts/kid_display.gd" id="1_kid"]
+[ext_resource type="Texture2D" uid="uid://c80dsga5j1t1u" path="res://art/animations/eyes_closing/Eyes Closing1.png" id="2_ord82"]
+[ext_resource type="Texture2D" uid="uid://d2n0i47xv3x20" path="res://art/animations/eyes_closing/Eyes Closing2.png" id="3_bax62"]
+[ext_resource type="Texture2D" uid="uid://ct00yh6fq0fa2" path="res://art/animations/eyes_closing/Eyes Closing3.png" id="4_ywswc"]
+[ext_resource type="Texture2D" uid="uid://1wgk8amc6kck" path="res://art/animations/eyes_closing/Eyes Closing4.png" id="5_u6brl"]
+[ext_resource type="Texture2D" uid="uid://by7vhuncurvio" path="res://art/animations/eyes_closing/Eyes Closing5.png" id="6_slqqg"]
+[ext_resource type="Texture2D" uid="uid://cgshrdn2t0efr" path="res://art/animations/eyes_closing/Eyes Closing6.png" id="7_xi7op"]
+[ext_resource type="Texture2D" uid="uid://gqiutsemo44h" path="res://art/animations/eyes_closing/Eyes Closing7.png" id="8_cd68h"]
+[ext_resource type="Texture2D" uid="uid://bi1exvb6y0tl" path="res://art/animations/eyes_closing/Eyes Closing8.png" id="9_qkqj4"]
+[ext_resource type="Texture2D" uid="uid://ddtpnlciyaopy" path="res://art/animations/eyes_looking_up/Eyes Looking Up1.png" id="10_d40pc"]
+[ext_resource type="Texture2D" uid="uid://bcf6mgeqh1dli" path="res://art/animations/eyes_looking_up/Eyes Looking Up2.png" id="11_ivlky"]
+[ext_resource type="Texture2D" uid="uid://dvkw65ayhya82" path="res://art/animations/eyes_looking_up/Eyes Looking Up3.png" id="12_mcrw3"]
+[ext_resource type="Texture2D" uid="uid://u6fdx208ad6n" path="res://art/animations/eyes_looking_up/Eyes Looking Up4.png" id="13_31pk3"]
+
+[sub_resource type="Animation" id="Animation_f8ati"]
+resource_name = "eyes_closing"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h376s"]
+_data = {
+&"eyes_closing": SubResource("Animation_f8ati")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dmehe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ord82")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_bax62")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ywswc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_u6brl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_slqqg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_xi7op")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_cd68h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_qkqj4")
+}],
+"loop": 1,
+"name": &"eyes_closing",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_d40pc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_ivlky")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_mcrw3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_31pk3")
+}],
+"loop": 1,
+"name": &"eyes_looking_up",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"eyes_turning_to_side",
+"speed": 5.0
+}]
 
 [node name="KidDisplay" type="Control" unique_id=1291443469]
 layout_mode = 3
@@ -116,3 +190,12 @@ theme_override_font_sizes/font_size = 28
 text = "AWAKE"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=858112579]
+libraries/ = SubResource("AnimationLibrary_h376s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1406687993]
+visible = false
+sprite_frames = SubResource("SpriteFrames_dmehe")
+animation = &"eyes_turning_to_side"
+frame_progress = 0.11466333
