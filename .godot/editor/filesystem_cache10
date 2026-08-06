@@ -1,9 +1,9 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1785982516
+::res://::1786045165
 README.md::TextFile::-1::1785810873::0::1::::<><><>0<>0<><>::
 ::res://art/::1785985449
 ::res://art/animations/::1785985916
-::res://art/animations/bullet/::1785986798
+::res://art/animations/bullet/::1785986805
 Bullet.png::CompressedTexture2D::7484103987536742706::1785985755::1785985952::1::::<><><>0<>0<>fe0cff66ff5de53fe0cc92bfc13bf1ce<>res://.godot/imported/Bullet.png-4b3521820c6dfb9209009050ec977846.ctex::
 Bullet_7frames_24x16.png::CompressedTexture2D::784882763779121120::1785986779::1785986805::1::::<><><>0<>0<>f2770e679167188a280fdeb073e91877<>res://.godot/imported/Bullet_7frames_24x16.png-58a2ff33e79b42f50245e6650081c6e2.ctex::
 ::res://art/animations/explosion/::1785986356
@@ -48,40 +48,40 @@ Venus Spitter.png::CompressedTexture2D::8710805499005771737::1785985429::1785985
 Icon Highlight Crosshair.png::CompressedTexture2D::1706504009980092642::1785982842::1785982842::1::::<><><>0<>0<>3407c20d013d87f34e1e985df90e87f4<>res://.godot/imported/Icon Highlight Crosshair.png-e7c68259344458e242988fc71d499e61.ctex::
 ::res://fonts/::1785982028
 PressStart2P.ttf::FontFile::2814506794999327730::1785981980::1785982028::1::::<><><>0<>0<>82590c5190dad9ee3a20c2abe4010c8a<>res://.godot/imported/PressStart2P.ttf-5efcbd428e9d940ffb80085ffe21a152.fontdata::
-::res://scenes/::1785986729
-bullet.tscn::PackedScene::-1::1785810873::0::1::::<><><>0<>0<><>::res://scripts/bullet.gd
+::res://scenes/::1786044432
+bullet.tscn::PackedScene::6283960049428864872::1785986924::0::1::::<><><>0<>0<><>::uid://dt0c67avnw65i::::res://scripts/bullet.gd<>uid://lgg50smumdqu::::res://art/animations/bullet/Bullet_7frames_24x16.png
 enemy.tscn::PackedScene::2038686779045980803::1785985507::0::1::::<><><>0<>0<><>::uid://dn4n65xe4wctk::::res://scripts/enemy.gd<>uid://cepctcdqdkfi3::::res://art/enemies/Bat.png
 enemy_bullet.tscn::PackedScene::5591501542031755943::1785967089::0::1::::<><><>0<>0<><>::uid://baugg4ex4s4c::::res://scripts/enemy_bullet.gd
 explosion.tscn::PackedScene::7288185658634990392::1785986729::0::1::::<><><>0<>0<><>::uid://cdyb46h8m6jf5::::res://scripts/explosion.gd<>uid://tfj03pwomibx::::res://art/animations/explosion/explosion_12frames_56x59.png
-kid_display.tscn::PackedScene::856540310725765657::1785985276::0::1::::<><><>0<>0<><>::uid://djg2vig3xt5fc::::res://scripts/kid_display.gd<>uid://como8k3nhu2s7::::res://art/animations/eyes_looking_up/Eyes Looking Upward - Pupils1.png<>uid://4jocncxdj21f::::res://scripts/sleepy_eyes.gd<>uid://dp0ulipyodp0i::::res://art/animations/eyes_looking_up_no_pupils/Eyes Looking Upward - No Pupils1.png<>uid://b1vso3fo8lqeb::::res://art/animations/eyes_looking_up_no_pupils/Eyes Looking Upward - No Pupils2.png<>uid://bagqxny3g4k15::::res://art/animations/eyes_looking_up_no_pupils/Eyes Looking Upward - No Pupils3.png
-main.tscn::PackedScene::9164610897622195504::1785983419::0::1::::<><><>0<>0<><>::uid://01fy8a4efeye::::res://scripts/main.gd<>uid://8326vjwitdp3::::res://scripts/arena_background.gd<>res://scenes/player.tscn<>uid://dx3lcosiffhcx::::res://scripts/wave_manager.gd<>uid://4bs4xv6hdxpb::::res://scenes/enemy.tscn<>res://scenes/explosion.tscn<>uid://j0kswmyx1cyu::::res://scenes/tank_enemy.tscn<>uid://mg6dgn0v1msf::::res://scenes/kid_display.tscn<>uid://bn3iqsrprt41a::::res://scenes/spread_shooter_enemy.tscn<>uid://b3t2p5u30k02x::::res://scenes/upgrade_shop.tscn<>uid://df8e34kde83b1::::res://scripts/upgrade_pool.gd<>uid://daw64srhp0umu::::res://scripts/upgrade_definition.gd<>uid://bj36qfugiepja::::res://upgrades/overclocked.tres<>uid://cl258yycw3wo1::::res://upgrades/wake_up.tres<>uid://bp4xh2r63ubhe::::res://upgrades/lightning.tres<>uid://dtu0uxq7s0sif::::res://upgrades/glass_cannon.tres<>uid://ddaj5mhgwecjv::::res://upgrades/quick_charge.tres<>uid://bgve4eff5mhw4::::res://scripts/scene_cursor.gd<>uid://ykv4vyef8apm::::res://art/UI/Icon Highlight Crosshair.png
-player.tscn::PackedScene::-1::1785810873::0::1::::<><><>0<>0<><>::res://scripts/player.gd<>res://scenes/bullet.tscn
+kid_display.tscn::PackedScene::856540310725765657::1786044432::0::1::::<><><>0<>0<><>::uid://djg2vig3xt5fc::::res://scripts/kid_display.gd<>uid://bgdmrsfotl0ag::::res://fonts/PressStart2P.ttf<>uid://como8k3nhu2s7::::res://art/animations/eyes_looking_up/Eyes Looking Upward - Pupils1.png<>uid://4jocncxdj21f::::res://scripts/sleepy_eyes.gd<>uid://dp0ulipyodp0i::::res://art/animations/eyes_looking_up_no_pupils/Eyes Looking Upward - No Pupils1.png<>uid://b1vso3fo8lqeb::::res://art/animations/eyes_looking_up_no_pupils/Eyes Looking Upward - No Pupils2.png<>uid://bagqxny3g4k15::::res://art/animations/eyes_looking_up_no_pupils/Eyes Looking Upward - No Pupils3.png
+main.tscn::PackedScene::9164610897622195504::1786044178::0::1::::<><><>0<>0<><>::uid://01fy8a4efeye::::res://scripts/main.gd<>uid://8326vjwitdp3::::res://scripts/arena_background.gd<>res://scenes/player.tscn<>uid://dx3lcosiffhcx::::res://scripts/wave_manager.gd<>uid://4bs4xv6hdxpb::::res://scenes/enemy.tscn<>uid://db3pmabsrg017::::res://scenes/explosion.tscn<>uid://j0kswmyx1cyu::::res://scenes/tank_enemy.tscn<>uid://mg6dgn0v1msf::::res://scenes/kid_display.tscn<>uid://bn3iqsrprt41a::::res://scenes/spread_shooter_enemy.tscn<>uid://b3t2p5u30k02x::::res://scenes/upgrade_shop.tscn<>uid://bgdmrsfotl0ag::::res://fonts/PressStart2P.ttf<>uid://df8e34kde83b1::::res://scripts/upgrade_pool.gd<>uid://daw64srhp0umu::::res://scripts/upgrade_definition.gd<>uid://bj36qfugiepja::::res://upgrades/overclocked.tres<>uid://cl258yycw3wo1::::res://upgrades/wake_up.tres<>uid://bp4xh2r63ubhe::::res://upgrades/lightning.tres<>uid://dtu0uxq7s0sif::::res://upgrades/glass_cannon.tres<>uid://ddaj5mhgwecjv::::res://upgrades/quick_charge.tres<>uid://bgve4eff5mhw4::::res://scripts/scene_cursor.gd<>uid://ykv4vyef8apm::::res://art/UI/Icon Highlight Crosshair.png
 main_menu.tscn::PackedScene::5505112602796094970::1785982885::0::1::::<><><>0<>0<><>::uid://cyd0p61p15i8v::::res://scripts/main_menu.gd<>uid://bgdmrsfotl0ag::::res://fonts/PressStart2P.ttf
+player.tscn::PackedScene::-1::1785810873::0::1::::<><><>0<>0<><>::res://scripts/player.gd<>res://scenes/bullet.tscn
 spread_shooter_enemy.tscn::PackedScene::3357193509132813744::1785985549::0::1::::<><><>0<>0<><>::uid://4bs4xv6hdxpb::::res://scenes/enemy.tscn<>uid://b53er0djq4dvi::::res://scripts/spread_shooter_enemy.gd<>uid://clwthi1f4iu6j::::res://scenes/enemy_bullet.tscn<>uid://dwdtxufg6dq5v::::res://art/enemies/Venus Spitter.png
 tank_enemy.tscn::PackedScene::683949525985305740::1785897590::0::1::::<><><>0<>0<><>::uid://dn4n65xe4wctk::::res://scripts/enemy.gd
 upgrade_shop.tscn::PackedScene::4392599236501027313::1785972642::0::1::::<><><>0<>0<><>::uid://ux3dpnqi8ig::::res://scripts/upgrade_shop.gd
-::res://scripts/::1785986631
-arena_background.gd::GDScript::2375730253489102270::1785810873::0::1::::<>Node2D<><>0<>0<><>::
-bullet.gd::GDScript::8544637999369620000::1785810873::0::1::::PlayerBullet<>Area2D<><>0<>0<><>::
-enemy.gd::GDScript::8132430265210842456::1785981428::0::1::::ChaserEnemy<>Area2D<><>0<>0<><>::
-enemy_bullet.gd::GDScript::71414258409859004::1785898297::0::1::::EnemyBullet<>Area2D<><>0<>0<><>::
-explosion.gd::GDScript::5033067109967861764::1785986631::0::1::::ArcadeExplosion<>Node2D<><>0<>0<><>::
-kid_display.gd::GDScript::7805025201581987500::1785985654::0::1::::KidDisplay<>Control<><>0<>0<><>::
-main.gd::GDScript::1808743091167642956::1785983419::0::1::::<>Node2D<><>0<>0<><>::
-player.gd::GDScript::5084369431977781167::1785983339::0::1::::TwinStickPlayer<>CharacterBody2D<><>0<>0<><>::
-main_menu.gd::GDScript::6465113128795128583::1785981893::0::1::::MainMenu<>Control<><>0<>0<><>::
-sleepy_eyes.gd::GDScript::2054910161718587709::1785985681::0::1::::SleepyEyes<>Node2D<><>0<>0<><>::
-scene_cursor.gd::GDScript::2851200552436028869::1785982885::0::1::::SceneCursor<>Node<><>0<>0<><>::
-upgrade_pool.gd::GDScript::7578625144122020052::1785967448::0::1::::UpgradePool<>Resource<><>0<>0<><>::
-upgrade_definition.gd::GDScript::7206613348488697428::1785967426::0::1::::UpgradeDefinition<>Resource<><>0<>0<><>::
-upgrade_effect.tscn::PackedScene::4453709227882388940::1785967448::0::1::::<><><>0<>0<><>::
-upgrade_effect.gd::GDScript::8248857342110345983::1785967404::0::1::::UpgradeEffect<>Resource<><>0<>0<><>::
-spread_shooter_enemy.gd::GDScript::4550163114564806438::1785981439::0::1::::SpreadShooterEnemy<>ChaserEnemy<><>0<>0<><>::
-upgrade_shop.gd::GDScript::42734229498672698::1785967738::0::1::::UpgradeShop<>Control<><>0<>0<><>::
-wave_manager.gd::GDScript::8832080253879713903::1785981465::0::1::::WaveManager<>Node<><>0<>0<><>::
-::res://upgrades/::1785980843
-overclocked.tres::Resource/UpgradeDefinition::3077833946823622094::1785980843::0::1::::<><><>0<>0<><>::uid://dpr2qfnjtvv40::::res://scripts/upgrade_effect.gd<>uid://daw64srhp0umu::::res://scripts/upgrade_definition.gd
-glass_cannon.tres::Resource/UpgradeDefinition::8535692510213288773::1785980826::0::1::::<><><>0<>0<><>::uid://dpr2qfnjtvv40::::res://scripts/upgrade_effect.gd<>uid://daw64srhp0umu::::res://scripts/upgrade_definition.gd
-quick_charge.tres::Resource/UpgradeDefinition::7370429250141449807::1785972546::0::1::::<><><>0<>0<><>::uid://dpr2qfnjtvv40::::res://scripts/upgrade_effect.gd<>uid://daw64srhp0umu::::res://scripts/upgrade_definition.gd
-lightning.tres::Resource/UpgradeDefinition::3500530730361115254::1785980835::0::1::::<><><>0<>0<><>::uid://dpr2qfnjtvv40::::res://scripts/upgrade_effect.gd<>uid://daw64srhp0umu::::res://scripts/upgrade_definition.gd
-wake_up.tres::Resource/UpgradeDefinition::5602538585503133902::1785972573::0::1::::<><><>0<>0<><>::uid://dpr2qfnjtvv40::::res://scripts/upgrade_effect.gd<>uid://daw64srhp0umu::::res://scripts/upgrade_definition.gd
+::res://scripts/::1786044986
+arena_background.gd::GDScript::2375730253489102270::1786044979::0::1::::<>Node2D<><>0<>0<><>::
+bullet.gd::GDScript::8544637999369620000::1786044979::0::1::::PlayerBullet<>Area2D<><>0<>0<><>::
+enemy.gd::GDScript::8132430265210842456::1786044979::0::1::::ChaserEnemy<>Area2D<><>0<>0<><>::
+enemy_bullet.gd::GDScript::71414258409859004::1786044979::0::1::::EnemyBullet<>Area2D<><>0<>0<><>::
+explosion.gd::GDScript::5033067109967861764::1786044979::0::1::::ArcadeExplosion<>Node2D<><>0<>0<><>::
+kid_display.gd::GDScript::7805025201581987500::1786044979::0::1::::KidDisplay<>Control<><>0<>0<><>::
+main.gd::GDScript::1808743091167642956::1786044979::0::1::::<>Node2D<><>0<>0<><>::
+main_menu.gd::GDScript::6465113128795128583::1786044979::0::1::::MainMenu<>Control<><>0<>0<><>::
+player.gd::GDScript::5084369431977781167::1786044986::0::1::::TwinStickPlayer<>CharacterBody2D<><>0<>0<><>::
+scene_cursor.gd::GDScript::2851200552436028869::1786044979::0::1::::SceneCursor<>Node<><>0<>0<><>::
+sleepy_eyes.gd::GDScript::2054910161718587709::1786044979::0::1::::SleepyEyes<>Node2D<><>0<>0<><>::
+spread_shooter_enemy.gd::GDScript::4550163114564806438::1786044979::0::1::::SpreadShooterEnemy<>ChaserEnemy<><>0<>0<><>::
+upgrade_definition.gd::GDScript::7206613348488697428::1786044979::0::1::::UpgradeDefinition<>Resource<><>0<>0<><>::
+upgrade_effect.gd::GDScript::8248857342110345983::1786044979::0::1::::UpgradeEffect<>Resource<><>0<>0<><>::
+upgrade_effect.tscn::PackedScene::4453709227882388940::1786044979::0::1::::<><><>0<>0<><>::
+upgrade_pool.gd::GDScript::7578625144122020052::1786044979::0::1::::UpgradePool<>Resource<><>0<>0<><>::
+upgrade_shop.gd::GDScript::42734229498672698::1786044979::0::1::::UpgradeShop<>Control<><>0<>0<><>::
+wave_manager.gd::GDScript::8832080253879713903::1786044979::0::1::::WaveManager<>Node<><>0<>0<><>::
+::res://upgrades/::1786043818
+glass_cannon.tres::Resource/UpgradeDefinition::8535692510213288773::1786043818::0::1::::<><><>0<>0<><>::uid://dpr2qfnjtvv40::::res://scripts/upgrade_effect.gd<>uid://daw64srhp0umu::::res://scripts/upgrade_definition.gd
+lightning.tres::Resource/UpgradeDefinition::3500530730361115254::1786043818::0::1::::<><><>0<>0<><>::uid://dpr2qfnjtvv40::::res://scripts/upgrade_effect.gd<>uid://daw64srhp0umu::::res://scripts/upgrade_definition.gd
+overclocked.tres::Resource/UpgradeDefinition::3077833946823622094::1786043818::0::1::::<><><>0<>0<><>::uid://dpr2qfnjtvv40::::res://scripts/upgrade_effect.gd<>uid://daw64srhp0umu::::res://scripts/upgrade_definition.gd
+quick_charge.tres::Resource/UpgradeDefinition::7370429250141449807::1786043818::0::1::::<><><>0<>0<><>::uid://dpr2qfnjtvv40::::res://scripts/upgrade_effect.gd<>uid://daw64srhp0umu::::res://scripts/upgrade_definition.gd
+wake_up.tres::Resource/UpgradeDefinition::5602538585503133902::1786043818::0::1::::<><><>0<>0<><>::uid://dpr2qfnjtvv40::::res://scripts/upgrade_effect.gd<>uid://daw64srhp0umu::::res://scripts/upgrade_definition.gd

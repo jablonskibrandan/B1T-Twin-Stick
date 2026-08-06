@@ -49,6 +49,7 @@ var maximum_passive_sleep_rate: float = 6.0
 var sleepiness: float = 12.0
 var sleeping: bool = false
 var current_passive_sleep_rate: float = 0.0
+var passive_sleep_enabled: bool = false
 
 
 func _ready() -> void:
@@ -62,7 +63,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if sleeping:
+	if sleeping or not passive_sleep_enabled:
 		return
 
 	current_passive_sleep_rate = minf(
@@ -74,6 +75,10 @@ func _process(delta: float) -> void:
 	add_sleepiness(
 		current_passive_sleep_rate * delta
 	)
+
+
+func set_passive_sleep_enabled(enabled: bool) -> void:
+	passive_sleep_enabled = enabled
 
 
 func add_sleepiness(amount: float) -> void:
@@ -98,8 +103,13 @@ func add_sleepiness(amount: float) -> void:
 		fell_asleep.emit()
 
 
-func on_player_hit(_damage: int) -> void:
-	add_sleepiness(sleep_per_player_hit)
+func on_player_hit(sleep_damage: int) -> void:
+	var damage_multiplier := maxi(1, sleep_damage)
+
+	add_sleepiness(
+		sleep_per_player_hit
+		* float(damage_multiplier)
+	)
 
 	var tween := create_tween()
 	tween.tween_property($Kid, "position:x", 234.0, 0.04)

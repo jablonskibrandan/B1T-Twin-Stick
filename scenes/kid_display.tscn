@@ -35,17 +35,6 @@ offset_bottom = 260.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Moon" type="Polygon2D" parent="." unique_id=672672994]
-visible = false
-position = Vector2(76, 62)
-color = Color(0.937255, 0.886275, 0.537255, 0.8)
-polygon = PackedVector2Array(22, 0, 19, -11, 11, -19, 0, -22, -11, -19, -19, -11, -22, 0, -19, 11, -11, 19, 0, 22, 11, 19, 19, 11)
-
-[node name="Bed" type="Polygon2D" parent="." unique_id=1247014056]
-visible = false
-color = Color(0.254902, 0.223529, 0.470588, 1)
-polygon = PackedVector2Array(80, 178, 560, 178, 590, 226, 50, 226)
-
 [node name="Pillow" type="Polygon2D" parent="." unique_id=1935086420]
 visible = false
 color = Color(0.741176, 0.745098, 0.933333, 1)
@@ -53,7 +42,7 @@ polygon = PackedVector2Array(120, 150, 274, 150, 290, 190, 105, 190)
 
 [node name="LightBeam" type="Polygon2D" parent="." unique_id=777289955]
 modulate = Color(1, 1, 1, 0)
-color = Color(0.454902, 0.921569, 1, 0.42)
+color = Color(1, 1, 1, 0.41960785)
 polygon = PackedVector2Array(900, 74, 900, 188, 305, 160, 305, 92)
 
 [node name="Kid" type="Node2D" parent="." unique_id=1045801497]

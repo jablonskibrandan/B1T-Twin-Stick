@@ -2,9 +2,7 @@ class_name TwinStickPlayer
 extends CharacterBody2D
 
 signal charged_shot_fired(charge_ratio: float)
-signal health_changed(current_health: int, maximum_health: int)
-signal hit(damage: int)
-signal died
+signal hit(sleep_damage: int)
 
 
 @export_category("Movement")
@@ -15,11 +13,19 @@ signal died
 
 @export_category("Combat")
 
-@export var maximum_health: int = 5
 @export var shots_per_second: float = 7.0
+@export var normal_shot_damage_multiplier: float = 1.0
 @export var bullet_scene: PackedScene
 @export var projectile_container_path: NodePath = NodePath("../Projectiles")
-@export var invulnerability_duration: float = 0.55
+@export var invulnerability_duration: float = 0.75
+
+## Time between visible flashes while invulnerable.
+@export_range(0.02, 0.5, 0.01)
+var hit_flash_interval: float = 0.08
+
+## Alpha used for the dim part of the flash.
+@export_range(0.0, 1.0, 0.05)
+var hit_flash_alpha: float = 0.25
 
 
 @export_category("Charged Shot")
@@ -67,7 +73,6 @@ var charged_shot_recovery: float = 0.35
 
 
 @onready var muzzle: Marker2D = $Muzzle
-@onready var body_visual: Polygon2D = $Body
 @onready var aim_line: Line2D = $AimLine
 @onready var projectile_container: Node = get_node(
 	projectile_container_path
@@ -75,7 +80,7 @@ var charged_shot_recovery: float = 0.35
 
 var controls_enabled: bool = true
 
-var current_health: int
+var hit_flash_generation: int = 0
 
 var aim_direction := Vector2.RIGHT
 var shoot_cooldown: float = 0.0
@@ -86,8 +91,6 @@ var current_charge_time: float = 0.0
 
 
 func _ready() -> void:
-	current_health = maximum_health
-	health_changed.emit(current_health, maximum_health)
 	_reset_charge_visual()
 
 
@@ -165,7 +168,7 @@ func _try_normal_shot() -> void:
 	shoot_cooldown = 1.0 / maxf(shots_per_second, 0.1)
 
 	_spawn_bullet(
-		1.0,
+		normal_shot_damage_multiplier,
 		1.0,
 		1.0,
 		1,
@@ -365,67 +368,58 @@ func _keep_inside_arena() -> void:
 	)
 
 
-func take_damage(damage: int) -> void:
-	if (
-		damage <= 0
-		or invulnerability_remaining > 0.0
-		or current_health <= 0
-	):
+func take_damage(sleep_damage: int) -> void:
+	if sleep_damage <= 0:
+		return
+
+	if invulnerability_remaining > 0.0:
 		return
 
 	invulnerability_remaining = invulnerability_duration
-	current_health = maxi(
-		0,
-		current_health - damage
-	)
-
-	hit.emit(damage)
-	health_changed.emit(
-		current_health,
-		maximum_health
-	)
-
-	_flash_after_hit()
-
-	if current_health <= 0:
-		died.emit()
+	hit.emit(sleep_damage)
+	_start_hit_flash()
 
 
-func _flash_after_hit() -> void:
-	body_visual.modulate = Color.WHITE
+func _start_hit_flash() -> void:
+	hit_flash_generation += 1
+	_run_hit_flash(hit_flash_generation)
 
-	var tween := create_tween()
-	tween.tween_property(
-		body_visual,
-		"modulate",
-		Color("57e6ff"),
-		0.18
-	)
-	
+
+func _run_hit_flash(generation: int) -> void:
+	var flash_time_remaining := invulnerability_duration
+
+	while (
+		generation == hit_flash_generation
+		and flash_time_remaining > 0.0
+	):
+		modulate.a = hit_flash_alpha
+
+		await get_tree().create_timer(
+			hit_flash_interval
+		).timeout
+
+		if not is_inside_tree():
+			return
+
+		flash_time_remaining -= hit_flash_interval
+		modulate.a = 1.0
+
+		await get_tree().create_timer(
+			hit_flash_interval
+		).timeout
+
+		if not is_inside_tree():
+			return
+
+		flash_time_remaining -= hit_flash_interval
+
+	if generation == hit_flash_generation:
+		modulate.a = 1.0
+
+
 func set_controls_enabled(enabled: bool) -> void:
 	controls_enabled = enabled
 
 	if not enabled:
 		velocity = Vector2.ZERO
 		_reset_charged_shot()
-
-
-func change_maximum_health(
-	amount: int,
-	heal_amount: int = 0
-) -> void:
-	maximum_health = maxi(
-		1,
-		maximum_health + amount
-	)
-
-	current_health = clampi(
-		current_health + heal_amount,
-		1,
-		maximum_health
-	)
-
-	health_changed.emit(
-		current_health,
-		maximum_health
-	)

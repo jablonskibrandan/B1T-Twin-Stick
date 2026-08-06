@@ -9,6 +9,8 @@ signal wave_started(
 
 signal wave_cleared(wave_number: int)
 
+signal combat_state_changed(active: bool)
+
 signal enemy_destroyed(
 	position: Vector2,
 	score_value: int,
@@ -153,6 +155,7 @@ var currently_spawning: bool = false
 var transition_in_progress: bool = false
 var upgrade_shop_open: bool = false
 var stopped: bool = false
+var combat_active: bool = false
 
 var random := RandomNumberGenerator.new()
 
@@ -165,6 +168,7 @@ func _ready() -> void:
 func stop() -> void:
 	stopped = true
 	upgrade_shop_open = false
+	_set_combat_active(false)
 
 
 func _start_after_delay() -> void:
@@ -199,6 +203,8 @@ func _start_next_wave() -> void:
 			+ "Check the enemy scene assignments."
 		)
 		return
+
+	_set_combat_active(true)
 
 	wave_started.emit(
 		wave_number,
@@ -432,6 +438,7 @@ func _spawn_wave(
 	for selected_scene: PackedScene in wave_composition:
 		if stopped:
 			currently_spawning = false
+			_set_combat_active(false)
 			return
 
 		_spawn_enemy(selected_scene)
@@ -630,6 +637,7 @@ func _check_for_wave_clear() -> void:
 		return
 
 	transition_in_progress = true
+	_set_combat_active(false)
 
 	wave_cleared.emit(wave_number)
 
@@ -668,6 +676,14 @@ func _open_upgrade_shop() -> void:
 
 	while upgrade_shop_open and not stopped:
 		await get_tree().process_frame
+
+
+func _set_combat_active(active: bool) -> void:
+	if combat_active == active:
+		return
+
+	combat_active = active
+	combat_state_changed.emit(combat_active)
 
 
 func complete_upgrade_shop() -> void:

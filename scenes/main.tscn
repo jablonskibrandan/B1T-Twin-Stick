@@ -53,6 +53,7 @@ ranged_enemy_scene = ExtResource("8_choun")
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1249321594]
 
 [node name="KidDisplay" parent="HUD" unique_id=1349560918 instance=ExtResource("7_kid")]
+passive_sleep_per_second = 2.0
 
 [node name="GameplayFlash" type="ColorRect" parent="HUD" unique_id=258797858]
 modulate = Color(1, 1, 1, 0)

@@ -8,7 +8,6 @@ extends Node2D
 @onready var kid_display: KidDisplay = $HUD/KidDisplay
 @onready var score_label: Label = $HUD/ScoreLabel
 @onready var wave_label: Label = $HUD/WaveLabel
-@onready var health_label: Label = $HUD/HealthLabel
 @onready var sleep_label: Label = $HUD/SleepLabel
 @onready var announcement_label: Label = $HUD/AnnouncementLabel
 @onready var gameplay_flash: ColorRect = $HUD/GameplayFlash
@@ -23,9 +22,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_ensure_input_actions()
 
-	player.health_changed.connect(_on_player_health_changed)
 	player.hit.connect(kid_display.on_player_hit)
-	player.died.connect(_on_player_died)
 
 	kid_display.sleepiness_changed.connect(_on_sleepiness_changed)
 	kid_display.fell_asleep.connect(_on_kid_fell_asleep)
@@ -38,8 +35,11 @@ func _ready() -> void:
 	wave_manager.wave_started.connect(_on_wave_started)
 	wave_manager.wave_cleared.connect(_on_wave_cleared)
 	wave_manager.enemy_destroyed.connect(_on_enemy_destroyed)
+	wave_manager.combat_state_changed.connect(
+		kid_display.set_passive_sleep_enabled
+	)
 
-	_on_player_health_changed(player.maximum_health, player.maximum_health)
+	kid_display.set_passive_sleep_enabled(false)
 	_on_sleepiness_changed(kid_display.sleepiness, kid_display.maximum_sleepiness)
 	score_label.text = "SCORE 000000"
 
@@ -76,10 +76,6 @@ func _flash_gameplay_screen() -> void:
 	tween.tween_property(gameplay_flash, "modulate:a", 0.0, 0.18)
 
 
-func _on_player_health_changed(current_health: int, maximum_health: int) -> void:
-	health_label.text = "HP %d/%d" % [current_health, maximum_health]
-
-
 func _on_sleepiness_changed(
 	current_sleepiness: float,
 	maximum_sleepiness: float
@@ -104,10 +100,6 @@ func _show_announcement(message: String) -> void:
 	var tween := create_tween()
 	tween.tween_interval(0.8)
 	tween.tween_property(announcement_label, "modulate:a", 0.0, 0.35)
-
-
-func _on_player_died() -> void:
-	_end_game("THE GAME CHARACTER WAS DEFEATED")
 
 
 func _on_kid_fell_asleep() -> void:

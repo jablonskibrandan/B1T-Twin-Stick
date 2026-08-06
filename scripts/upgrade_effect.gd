@@ -119,7 +119,11 @@ func can_apply(
 			return true
 
 		EffectType.CHANGE_MAXIMUM_HEALTH:
-			return player != null
+			push_warning(
+				"UpgradeEffect: Health upgrades are disabled because "
+				+ "the player no longer uses HP."
+			)
+			return false
 
 	return false
 
@@ -145,11 +149,7 @@ func apply(
 			)
 
 		EffectType.CHANGE_MAXIMUM_HEALTH:
-			player.change_maximum_health(
-				maximum_health_change,
-				heal_amount
-			)
-			return true
+			return false
 
 	return false
 
