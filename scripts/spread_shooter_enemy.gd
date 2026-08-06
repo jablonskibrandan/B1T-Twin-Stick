@@ -1,6 +1,7 @@
 class_name SpreadShooterEnemy
 extends ChaserEnemy
 
+
 enum AttackState {
 	MOVING,
 	TELEGRAPHING,
@@ -16,21 +17,20 @@ enum AttackState {
 	"../../Projectiles"
 )
 
-## Distance the enemy tries to maintain from the player.
 @export_range(50.0, 1000.0, 5.0)
 var preferred_distance: float = 280.0
 
-## How long the enemy waits before beginning another attack.
 @export_range(0.1, 10.0, 0.1)
 var fire_cooldown: float = 2.0
 
-## Warning period before the projectiles are fired.
 @export_range(0.0, 3.0, 0.05)
 var telegraph_duration: float = 0.4
 
-## Angle to either side of the center projectile.
 @export_range(0.0, 90.0, 1.0)
 var spread_angle_degrees: float = 18.0
+
+@export_range(0.0, 100.0, 1.0)
+var projectile_spawn_offset: float = 28.0
 
 
 @onready var projectile_parent: Node = get_node(
@@ -43,7 +43,6 @@ var attack_state_remaining: float = 0.0
 
 
 func _ready() -> void:
-	# Calls ChaserEnemy._ready(), which initializes current_health.
 	super._ready()
 
 	attack_state = AttackState.MOVING
@@ -64,7 +63,8 @@ func _physics_process(delta: float) -> void:
 	var direction_to_player := to_player.normalized()
 	var distance_to_player := to_player.length()
 
-	rotation = direction_to_player.angle()
+	if direction_to_player.length_squared() > 0.001:
+		rotation = direction_to_player.angle()
 
 	attack_state_remaining = maxf(
 		0.0,
@@ -100,10 +100,7 @@ func _process_moving_state(
 	if distance_to_player > preferred_distance:
 		movement = direction_to_player * move_speed
 
-	global_position += (
-		movement
-		+ knockback_velocity
-	) * delta
+	_move_with_separation(movement, delta)
 
 	if attack_state_remaining <= 0.0:
 		_begin_telegraph()
@@ -112,8 +109,7 @@ func _process_moving_state(
 func _process_telegraphing_state(
 	delta: float
 ) -> void:
-	# The enemy stops while telegraphing but can still be knocked back.
-	global_position += knockback_velocity * delta
+	_move_with_separation(Vector2.ZERO, delta)
 
 	if attack_state_remaining <= 0.0:
 		_fire_spread()
@@ -130,19 +126,30 @@ func _process_cooldown_state(
 	if distance_to_player > preferred_distance:
 		movement = direction_to_player * move_speed
 
-	global_position += (
-		movement
-		+ knockback_velocity
-	) * delta
+	_move_with_separation(movement, delta)
 
 	if attack_state_remaining <= 0.0:
 		attack_state = AttackState.MOVING
 		attack_state_remaining = 0.0
 
 
+func _move_with_separation(
+	movement: Vector2,
+	delta: float
+) -> void:
+	global_position += (
+		movement
+		+ get_separation_velocity()
+		+ knockback_velocity
+	) * delta
+
+
 func _begin_telegraph() -> void:
 	attack_state = AttackState.TELEGRAPHING
 	attack_state_remaining = telegraph_duration
+
+	if visual == null:
+		return
 
 	visual.modulate = Color.WHITE
 
@@ -184,39 +191,34 @@ func _fire_spread() -> void:
 		center_direction.rotated(spread_radians)
 	]
 
-	for projectile_direction in directions:
+	for projectile_direction: Vector2 in directions:
 		_spawn_projectile(projectile_direction)
 
 
 func _spawn_projectile(
 	projectile_direction: Vector2
 ) -> void:
-	var projectile := (
-		projectile_scene.instantiate()
-		as EnemyBullet
-	)
+	var projectile := projectile_scene.instantiate()
 
 	if projectile == null:
 		push_error(
-			"SpreadShooterEnemy: projectile_scene root must "
-			+ "use the EnemyBullet script."
+			"SpreadShooterEnemy: projectile scene could not be instantiated."
 		)
+		return
+
+	if not projectile.has_method(&"setup"):
+		push_error(
+			"SpreadShooterEnemy: projectile must have setup(direction)."
+		)
+		projectile.queue_free()
 		return
 
 	projectile_parent.add_child(projectile)
 
 	projectile.global_position = (
 		global_position
-		+ projectile_direction * 28.0
+		+ projectile_direction.normalized()
+		* projectile_spawn_offset
 	)
 
-	projectile.setup(
-		projectile_direction
-	)
-
-
-func _update_knockback(delta: float) -> void:
-	knockback_velocity = knockback_velocity.move_toward(
-		Vector2.ZERO,
-		700.0 * delta
-	)
+	projectile.setup(projectile_direction)

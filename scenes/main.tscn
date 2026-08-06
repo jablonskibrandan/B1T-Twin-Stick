@@ -10,6 +10,20 @@
 [ext_resource type="PackedScene" uid="uid://mg6dgn0v1msf" path="res://scenes/kid_display.tscn" id="7_kid"]
 [ext_resource type="PackedScene" uid="uid://bn3iqsrprt41a" path="res://scenes/spread_shooter_enemy.tscn" id="8_choun"]
 [ext_resource type="PackedScene" uid="uid://b3t2p5u30k02x" path="res://scenes/upgrade_shop.tscn" id="8_tipki"]
+[ext_resource type="Script" uid="uid://df8e34kde83b1" path="res://scripts/upgrade_pool.gd" id="11_eb6dy"]
+[ext_resource type="Script" uid="uid://daw64srhp0umu" path="res://scripts/upgrade_definition.gd" id="12_trceg"]
+[ext_resource type="Resource" uid="uid://bj36qfugiepja" path="res://upgrades/overclocked.tres" id="13_jbj1t"]
+[ext_resource type="Resource" uid="uid://cl258yycw3wo1" path="res://upgrades/wake_up.tres" id="13_muem4"]
+[ext_resource type="Resource" uid="uid://bp4xh2r63ubhe" path="res://upgrades/lightning.tres" id="14_dp3eg"]
+[ext_resource type="Resource" uid="uid://dtu0uxq7s0sif" path="res://upgrades/glass_cannon.tres" id="14_muem4"]
+[ext_resource type="Resource" uid="uid://ddaj5mhgwecjv" path="res://upgrades/quick_charge.tres" id="15_dp3eg"]
+[ext_resource type="Script" uid="uid://bgve4eff5mhw4" path="res://scripts/scene_cursor.gd" id="18_0ld40"]
+[ext_resource type="Texture2D" uid="uid://ykv4vyef8apm" path="res://art/UI/Icon Highlight Crosshair.png" id="19_gqmmt"]
+
+[sub_resource type="Resource" id="Resource_vxglm"]
+script = ExtResource("11_eb6dy")
+upgrades = Array[ExtResource("12_trceg")]([ExtResource("13_muem4"), ExtResource("14_dp3eg"), ExtResource("13_jbj1t"), ExtResource("14_muem4"), ExtResource("15_dp3eg")])
+metadata/_custom_type_script = "uid://df8e34kde83b1"
 
 [node name="Main" type="Node2D" unique_id=2052922806]
 script = ExtResource("1_main")
@@ -121,3 +135,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="UpgradeShop" parent="HUD" unique_id=730692879 instance=ExtResource("8_tipki")]
+upgrade_pool = SubResource("Resource_vxglm")
+
+[node name="Node" type="Node" parent="." unique_id=1414856909]
+script = ExtResource("18_0ld40")
+cursor_texture = ExtResource("19_gqmmt")
+
+[editable path="HUD/UpgradeShop"]

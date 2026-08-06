@@ -29,6 +29,11 @@ func _ready() -> void:
 
 	kid_display.sleepiness_changed.connect(_on_sleepiness_changed)
 	kid_display.fell_asleep.connect(_on_kid_fell_asleep)
+	
+	if not player.charged_shot_fired.is_connected(kid_display.on_charged_shot_fired):
+		player.charged_shot_fired.connect(
+			kid_display.on_charged_shot_fired
+		)
 
 	wave_manager.wave_started.connect(_on_wave_started)
 	wave_manager.wave_cleared.connect(_on_wave_cleared)

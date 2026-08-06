@@ -48,6 +48,17 @@ signal upgrade_shop_occurs(
 )
 
 
+@export_category("Spawn Placement")
+
+## Minimum distance between a new enemy and enemies already in the arena.
+@export_range(0.0, 300.0, 5.0)
+var minimum_spawn_spacing: float = 65.0
+
+## Number of random edge positions tested before accepting a fallback.
+@export_range(1, 50, 1)
+var spawn_position_attempts: int = 12
+
+
 @export_category("Wave Timing")
 
 @export_range(0.0, 10.0, 0.1)
@@ -455,7 +466,7 @@ func _spawn_enemy(
 		return
 
 	enemy_parent.add_child(enemy)
-	enemy.global_position = _random_edge_position()
+	enemy.global_position = _get_clear_spawn_position()
 
 	var wave_health_scaling := minf(
 		1.0
@@ -500,6 +511,45 @@ func _spawn_enemy(
 	enemy.died.connect(_on_enemy_died)
 
 	enemies_alive += 1
+
+
+func _get_clear_spawn_position() -> Vector2:
+	var fallback_position := _random_edge_position()
+
+	for _attempt in range(spawn_position_attempts):
+		var candidate := _random_edge_position()
+
+		if _spawn_position_is_clear(candidate):
+			return candidate
+
+	# Separation steering will resolve any remaining overlap.
+	return fallback_position
+
+
+func _spawn_position_is_clear(
+	candidate: Vector2
+) -> bool:
+	if minimum_spawn_spacing <= 0.0:
+		return true
+
+	for child: Node in enemy_parent.get_children():
+		if not child is ChaserEnemy:
+			continue
+
+		var existing_enemy := child as ChaserEnemy
+
+		if existing_enemy.dead:
+			continue
+
+		if (
+			candidate.distance_to(
+				existing_enemy.global_position
+			)
+			< minimum_spawn_spacing
+		):
+			return false
+
+	return true
 
 
 func _random_edge_position() -> Vector2:

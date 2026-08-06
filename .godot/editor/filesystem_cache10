@@ -1,8 +1,8 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1785894065
+::res://::1785982516
 README.md::TextFile::-1::1785810873::0::1::::<><><>0<>0<><>::
-::res://art/::1785882437
-::res://art/animations/::1785882429
+::res://art/::1785982835
+::res://art/animations/::1785983901
 ::res://art/animations/eyes_closing/::1785882384
 Eyes Closing1.png::CompressedTexture2D::7140897263077588084::1785881398::1785882384::1::::<><><>0<>0<>8556cf88b1582dca7290a3958224c18a<>res://.godot/imported/Eyes Closing1.png-ac93436b73b12865b26bfc8e74634bcd.ctex::
 Eyes Closing2.png::CompressedTexture2D::9082731524964456731::1785881398::1785882384::1::::<><><>0<>0<>59a335fab8bd9d77259de4e88e99ab96<>res://.godot/imported/Eyes Closing2.png-3e95aa912bbc8af3e54e128c7589cb0e.ctex::
@@ -12,11 +12,24 @@ Eyes Closing5.png::CompressedTexture2D::4138301647208971706::1785881398::1785882
 Eyes Closing6.png::CompressedTexture2D::5231588785138862947::1785881398::1785882384::1::::<><><>0<>0<>4bef646bbeba1a6f402dc1020c22e491<>res://.godot/imported/Eyes Closing6.png-92b85a9735e2d9307066457e07cbf6b9.ctex::
 Eyes Closing7.png::CompressedTexture2D::454685583661875077::1785881398::1785882384::1::::<><><>0<>0<>dd0be3252f50ad84b98d04ffef7f3eee<>res://.godot/imported/Eyes Closing7.png-20fc7b2a68ae8f559fab15bc8a68ee2e.ctex::
 Eyes Closing8.png::CompressedTexture2D::88290891223838981::1785881398::1785882384::1::::<><><>0<>0<>381145de33f4c41194423bca58e05d7a<>res://.godot/imported/Eyes Closing8.png-3462e1cfb54c54231aadf0eff196d13a.ctex::
-::res://art/animations/eyes_looking_up/::1785882418
-Eyes Looking Up1.png::CompressedTexture2D::7409986310774829262::1785881398::1785882418::1::::<><><>0<>0<>21cb1e9bc621a1f76c52865b1d05c345<>res://.godot/imported/Eyes Looking Up1.png-547473901397924c919eb496261de2c1.ctex::
-Eyes Looking Up2.png::CompressedTexture2D::2539024238098749258::1785881398::1785882418::1::::<><><>0<>0<>140f84ac0aa4b4acbaff22579eba03c1<>res://.godot/imported/Eyes Looking Up2.png-4fbd9baac94b7ae34425054625d85008.ctex::
-Eyes Looking Up3.png::CompressedTexture2D::8655264255271748269::1785881398::1785882418::1::::<><><>0<>0<>27d44f815ba37015591ee7ab1d3b840b<>res://.godot/imported/Eyes Looking Up3.png-4b3f900df56d09f730f8299511c17056.ctex::
-Eyes Looking Up4.png::CompressedTexture2D::1468082776408809511::1785881398::1785882418::1::::<><><>0<>0<>38b5364ebaf49d15d070dad4407ad5a0<>res://.godot/imported/Eyes Looking Up4.png-cc6c7e78d9bffe35c83407f919466be8.ctex::
+::res://art/animations/eyes_looking_up/::1785983869
+Eyes Looking Upward - Pupils1.png::CompressedTexture2D::5781167249553822752::1785983869::1785983909::1::::<><><>0<>0<>f7fe6513f0dfd500af9fc063519f75e4<>res://.godot/imported/Eyes Looking Upward - Pupils1.png-29a729b0ac5019999c920ee64bdab041.ctex::
+Eyes Looking Upward - Pupils2.png::CompressedTexture2D::8080460838289366772::1785983869::1785983909::1::::<><><>0<>0<>c3fbd96b44a5219905da9537aabfa2f7<>res://.godot/imported/Eyes Looking Upward - Pupils2.png-d585657af65a8171dffc3db5cfd9071a.ctex::
+Eyes Looking Upward - Pupils3.png::CompressedTexture2D::163541965548666216::1785983869::1785983909::1::::<><><>0<>0<>ab13fab1d733538279c5da5f0a99d6d3<>res://.godot/imported/Eyes Looking Upward - Pupils3.png-e2bdca410e37a11fe166771c42368a42.ctex::
+Eyes Looking Upward - Pupils4.png::CompressedTexture2D::535310259152410284::1785983869::1785983909::1::::<><><>0<>0<>fc6e439d74c23e978ce21d69ccc0acdc<>res://.godot/imported/Eyes Looking Upward - Pupils4.png-e4176c8ee342a0f1524120199130e677.ctex::
+Eyes Looking Upward - Pupils5.png::CompressedTexture2D::4277588325925872048::1785983869::1785983909::1::::<><><>0<>0<>1df99b0137fd5e0df3097ab582c79abb<>res://.godot/imported/Eyes Looking Upward - Pupils5.png-448da5973a8582ebcabaafa8b74e0d35.ctex::
+Eyes Looking Upward - Pupils6.png::CompressedTexture2D::1878080328198461562::1785983869::1785983909::1::::<><><>0<>0<>55f3d53ea32e8bd74d97193766b9900d<>res://.godot/imported/Eyes Looking Upward - Pupils6.png-61006b6a03bc66cbd3d727c991959304.ctex::
+Eyes Looking Upward - Pupils7.png::CompressedTexture2D::3666124757302481528::1785983869::1785983909::1::::<><><>0<>0<>b7058a67065d21e5bf4d52e3c09f019f<>res://.godot/imported/Eyes Looking Upward - Pupils7.png-6141f08e6c12d23bf7e682f8dcc6cec9.ctex::
+Eyes Looking Upward - Pupils8.png::CompressedTexture2D::4180059976689608457::1785983869::1785983909::1::::<><><>0<>0<>959794947d0014e7fc2139e5796e7521<>res://.godot/imported/Eyes Looking Upward - Pupils8.png-1d53fa69e1a0f5b881c9e1208833c1dd.ctex::
+::res://art/animations/eyes_looking_up_no_pupils/::1785983906
+Eyes Looking Upward - No Pupils1.png::CompressedTexture2D::8264938577557728846::1785983906::1785983909::1::::<><><>0<>0<>27593c70d7c933c8996e91ae8524e3bb<>res://.godot/imported/Eyes Looking Upward - No Pupils1.png-4378dbfade7fce17aac3a8b71316dd34.ctex::
+Eyes Looking Upward - No Pupils2.png::CompressedTexture2D::4255801937160135345::1785983906::1785983909::1::::<><><>0<>0<>404fdc6229884be53442a8d78596c51a<>res://.godot/imported/Eyes Looking Upward - No Pupils2.png-33b46a1c7b839129f0b5fc4b79842f64.ctex::
+Eyes Looking Upward - No Pupils3.png::CompressedTexture2D::2399820216521755778::1785983906::1785983909::1::::<><><>0<>0<>eb34d59875d3b8b2eb473ea6c010b2f2<>res://.godot/imported/Eyes Looking Upward - No Pupils3.png-3c9790a75f082cd300bfd622bf3ad8d7.ctex::
+Eyes Looking Upward - No Pupils4.png::CompressedTexture2D::4926161019761349455::1785983906::1785983909::1::::<><><>0<>0<>727a5425e801a36b62d5e1c55a2fc691<>res://.godot/imported/Eyes Looking Upward - No Pupils4.png-3a2ffa4297c06727ff38902f2db597c8.ctex::
+Eyes Looking Upward - No Pupils5.png::CompressedTexture2D::2667479412577085268::1785983906::1785983909::1::::<><><>0<>0<>45e414b89e8b105c249d20572d6dfc53<>res://.godot/imported/Eyes Looking Upward - No Pupils5.png-7bbf5470448592aed592b173bc552d8b.ctex::
+Eyes Looking Upward - No Pupils6.png::CompressedTexture2D::8526094050889801516::1785983906::1785983909::1::::<><><>0<>0<>6a378bd2f2dfedac80d6540b010166e5<>res://.godot/imported/Eyes Looking Upward - No Pupils6.png-9fe523a8b732829c863c4e8413f4e1a0.ctex::
+Eyes Looking Upward - No Pupils7.png::CompressedTexture2D::1106495058873574460::1785983906::1785983909::1::::<><><>0<>0<>8bbf0e2413b49fa3cc7fd6b7e0485e7f<>res://.godot/imported/Eyes Looking Upward - No Pupils7.png-3ff230da4ce3483d145e3e70297d5886.ctex::
+Eyes Looking Upward - No Pupils8.png::CompressedTexture2D::3652852519275365901::1785983906::1785983909::1::::<><><>0<>0<>62899ac34af8c0a921cf79867b9743e5<>res://.godot/imported/Eyes Looking Upward - No Pupils8.png-4f5fdd7fb05faf16e186028bff6b353b.ctex::
 ::res://art/animations/eyes_turning_to_side/::1785882438
 Eyes Turning to Side1.png::CompressedTexture2D::2418558687847837457::1785881398::1785882438::1::::<><><>0<>0<>ab2e1c721f3acc7ad8d0602feafd9144<>res://.godot/imported/Eyes Turning to Side1.png-a693c7cc315842b5ca0e8cd7bb0b7c1d.ctex::
 Eyes Turning to Side2.png::CompressedTexture2D::3852285903719561234::1785881398::1785882438::1::::<><><>0<>0<>f26e4392969806b53e945e35fb966658<>res://.godot/imported/Eyes Turning to Side2.png-8a2bacb148331b5a9a8fc7f768ac3bcb.ctex::
@@ -25,22 +38,45 @@ Eyes Turning to Side4.png::CompressedTexture2D::512293587571458813::1785881398::
 Eyes Turning to Side5.png::CompressedTexture2D::3875806511254030872::1785881398::1785882438::1::::<><><>0<>0<>0ce6170d331031fc43305ca4ee1b0076<>res://.godot/imported/Eyes Turning to Side5.png-913162cc44be6b92e52f7cf94a6048db.ctex::
 Eyes Turning to Side6.png::CompressedTexture2D::568343030371813789::1785881398::1785882438::1::::<><><>0<>0<>6ea18b247c80e5e9df5f05427ed362e8<>res://.godot/imported/Eyes Turning to Side6.png-f7707c2795a41924ac1eb0b87774e4a5.ctex::
 Eyes Turning to Side7.png::CompressedTexture2D::1957566029035922506::1785881398::1785882438::1::::<><><>0<>0<>f863f4ce76def05f31143ff52830123f<>res://.godot/imported/Eyes Turning to Side7.png-c987e6eb65b556aa0cfd0fd21eeb5fab.ctex::
-::res://scenes/::1785894295
+::res://art/animations/main_character/::1785983612
+Main Character Animations.png::CompressedTexture2D::4768110968554323198::1785983612::1785983612::1::::<><><>0<>0<>81413685d5793220d602b4ac80d651c7<>res://.godot/imported/Main Character Animations.png-fbfb64f439886498280d672a9de174db.ctex::
+::res://art/UI/::1785982842
+Icon Highlight Crosshair.png::CompressedTexture2D::1706504009980092642::1785982842::1785982842::1::::<><><>0<>0<>3407c20d013d87f34e1e985df90e87f4<>res://.godot/imported/Icon Highlight Crosshair.png-e7c68259344458e242988fc71d499e61.ctex::
+::res://fonts/::1785982028
+PressStart2P.ttf::FontFile::2814506794999327730::1785981980::1785982028::1::::<><><>0<>0<>82590c5190dad9ee3a20c2abe4010c8a<>res://.godot/imported/PressStart2P.ttf-5efcbd428e9d940ffb80085ffe21a152.fontdata::
+::res://scenes/::1785983419
 bullet.tscn::PackedScene::-1::1785810873::0::1::::<><><>0<>0<><>::res://scripts/bullet.gd
-enemy.tscn::PackedScene::-1::1785810873::0::1::::<><><>0<>0<><>::res://scripts/enemy.gd
+enemy.tscn::PackedScene::2038686779045980803::1785896749::0::1::::<><><>0<>0<><>::uid://dn4n65xe4wctk::::res://scripts/enemy.gd
+enemy_bullet.tscn::PackedScene::5591501542031755943::1785967089::0::1::::<><><>0<>0<><>::uid://baugg4ex4s4c::::res://scripts/enemy_bullet.gd
 explosion.tscn::PackedScene::-1::1785810873::0::1::::<><><>0<>0<><>::res://scripts/explosion.gd
-kid_display.tscn::PackedScene::856540310725765657::1785887449::0::1::::<><><>0<>0<><>::uid://djg2vig3xt5fc::::res://scripts/kid_display.gd<>uid://c80dsga5j1t1u::::res://art/animations/eyes_closing/Eyes Closing1.png<>uid://d2n0i47xv3x20::::res://art/animations/eyes_closing/Eyes Closing2.png<>uid://ct00yh6fq0fa2::::res://art/animations/eyes_closing/Eyes Closing3.png<>uid://1wgk8amc6kck::::res://art/animations/eyes_closing/Eyes Closing4.png<>uid://by7vhuncurvio::::res://art/animations/eyes_closing/Eyes Closing5.png<>uid://cgshrdn2t0efr::::res://art/animations/eyes_closing/Eyes Closing6.png<>uid://gqiutsemo44h::::res://art/animations/eyes_closing/Eyes Closing7.png<>uid://bi1exvb6y0tl::::res://art/animations/eyes_closing/Eyes Closing8.png<>uid://ddtpnlciyaopy::::res://art/animations/eyes_looking_up/Eyes Looking Up1.png<>uid://bcf6mgeqh1dli::::res://art/animations/eyes_looking_up/Eyes Looking Up2.png<>uid://dvkw65ayhya82::::res://art/animations/eyes_looking_up/Eyes Looking Up3.png<>uid://u6fdx208ad6n::::res://art/animations/eyes_looking_up/Eyes Looking Up4.png
-main.tscn::PackedScene::9164610897622195504::1785812359::0::1::::<><><>0<>0<><>::uid://01fy8a4efeye::::res://scripts/main.gd<>uid://8326vjwitdp3::::res://scripts/arena_background.gd<>res://scenes/player.tscn<>uid://dx3lcosiffhcx::::res://scripts/wave_manager.gd<>res://scenes/enemy.tscn<>res://scenes/explosion.tscn<>uid://mg6dgn0v1msf::::res://scenes/kid_display.tscn<>uid://b3t2p5u30k02x::::res://scenes/upgrade_shop.tscn
+kid_display.tscn::PackedScene::856540310725765657::1785896749::0::1::::<><><>0<>0<><>::uid://djg2vig3xt5fc::::res://scripts/kid_display.gd<>uid://c80dsga5j1t1u::::res://art/animations/eyes_closing/Eyes Closing1.png<>uid://d2n0i47xv3x20::::res://art/animations/eyes_closing/Eyes Closing2.png<>uid://ct00yh6fq0fa2::::res://art/animations/eyes_closing/Eyes Closing3.png<>uid://1wgk8amc6kck::::res://art/animations/eyes_closing/Eyes Closing4.png<>uid://by7vhuncurvio::::res://art/animations/eyes_closing/Eyes Closing5.png<>uid://cgshrdn2t0efr::::res://art/animations/eyes_closing/Eyes Closing6.png<>uid://gqiutsemo44h::::res://art/animations/eyes_closing/Eyes Closing7.png<>uid://bi1exvb6y0tl::::res://art/animations/eyes_closing/Eyes Closing8.png<>uid://ddtpnlciyaopy::::res://art/animations/eyes_looking_up/Eyes Looking Up1.png<>uid://bcf6mgeqh1dli::::res://art/animations/eyes_looking_up/Eyes Looking Up2.png<>uid://dvkw65ayhya82::::res://art/animations/eyes_looking_up/Eyes Looking Up3.png<>uid://u6fdx208ad6n::::res://art/animations/eyes_looking_up/Eyes Looking Up4.png
+main.tscn::PackedScene::9164610897622195504::1785983419::0::1::::<><><>0<>0<><>::uid://01fy8a4efeye::::res://scripts/main.gd<>uid://8326vjwitdp3::::res://scripts/arena_background.gd<>res://scenes/player.tscn<>uid://dx3lcosiffhcx::::res://scripts/wave_manager.gd<>uid://4bs4xv6hdxpb::::res://scenes/enemy.tscn<>res://scenes/explosion.tscn<>uid://j0kswmyx1cyu::::res://scenes/tank_enemy.tscn<>uid://mg6dgn0v1msf::::res://scenes/kid_display.tscn<>uid://bn3iqsrprt41a::::res://scenes/spread_shooter_enemy.tscn<>uid://b3t2p5u30k02x::::res://scenes/upgrade_shop.tscn<>uid://df8e34kde83b1::::res://scripts/upgrade_pool.gd<>uid://daw64srhp0umu::::res://scripts/upgrade_definition.gd<>uid://bj36qfugiepja::::res://upgrades/overclocked.tres<>uid://cl258yycw3wo1::::res://upgrades/wake_up.tres<>uid://bp4xh2r63ubhe::::res://upgrades/lightning.tres<>uid://dtu0uxq7s0sif::::res://upgrades/glass_cannon.tres<>uid://ddaj5mhgwecjv::::res://upgrades/quick_charge.tres<>uid://bgve4eff5mhw4::::res://scripts/scene_cursor.gd<>uid://ykv4vyef8apm::::res://art/UI/Icon Highlight Crosshair.png
 player.tscn::PackedScene::-1::1785810873::0::1::::<><><>0<>0<><>::res://scripts/player.gd<>res://scenes/bullet.tscn
-tank_enemy.tscn::PackedScene::683949525985305740::1785894295::0::1::::<><><>0<>0<><>::
-upgrade_shop.tscn::PackedScene::4392599236501027313::1785812067::0::1::::<><><>0<>0<><>::uid://ux3dpnqi8ig::::res://scripts/upgrade_shop.gd
-::res://scripts/::1785812002
+main_menu.tscn::PackedScene::5505112602796094970::1785982885::0::1::::<><><>0<>0<><>::uid://cyd0p61p15i8v::::res://scripts/main_menu.gd<>uid://bgdmrsfotl0ag::::res://fonts/PressStart2P.ttf
+spread_shooter_enemy.tscn::PackedScene::3357193509132813744::1785897920::0::1::::<><><>0<>0<><>::uid://4bs4xv6hdxpb::::res://scenes/enemy.tscn<>uid://b53er0djq4dvi::::res://scripts/spread_shooter_enemy.gd<>uid://clwthi1f4iu6j::::res://scenes/enemy_bullet.tscn
+tank_enemy.tscn::PackedScene::683949525985305740::1785897590::0::1::::<><><>0<>0<><>::uid://dn4n65xe4wctk::::res://scripts/enemy.gd
+upgrade_shop.tscn::PackedScene::4392599236501027313::1785972642::0::1::::<><><>0<>0<><>::uid://ux3dpnqi8ig::::res://scripts/upgrade_shop.gd
+::res://scripts/::1785983419
 arena_background.gd::GDScript::2375730253489102270::1785810873::0::1::::<>Node2D<><>0<>0<><>::
 bullet.gd::GDScript::8544637999369620000::1785810873::0::1::::PlayerBullet<>Area2D<><>0<>0<><>::
-enemy.gd::GDScript::8132430265210842456::1785810873::0::1::::ChaserEnemy<>Area2D<><>0<>0<><>::
+enemy.gd::GDScript::8132430265210842456::1785981428::0::1::::ChaserEnemy<>Area2D<><>0<>0<><>::
+enemy_bullet.gd::GDScript::71414258409859004::1785898297::0::1::::EnemyBullet<>Area2D<><>0<>0<><>::
 explosion.gd::GDScript::5033067109967861764::1785810873::0::1::::ArcadeExplosion<>Node2D<><>0<>0<><>::
-kid_display.gd::GDScript::7805025201581987500::1785810873::0::1::::KidDisplay<>Control<><>0<>0<><>::
-main.gd::GDScript::1808743091167642956::1785810873::0::1::::<>Node2D<><>0<>0<><>::
-player.gd::GDScript::5084369431977781167::1785810873::0::1::::TwinStickPlayer<>CharacterBody2D<><>0<>0<><>::
-upgrade_shop.gd::GDScript::42734229498672698::1785812001::0::1::::UpgradeShop<>Control<><>0<>0<><>::
-wave_manager.gd::GDScript::8832080253879713903::1785811522::0::1::::WaveManager<>Node<><>0<>0<><>::
+kid_display.gd::GDScript::7805025201581987500::1785983366::0::1::::KidDisplay<>Control<><>0<>0<><>::
+main.gd::GDScript::1808743091167642956::1785983419::0::1::::<>Node2D<><>0<>0<><>::
+player.gd::GDScript::5084369431977781167::1785983339::0::1::::TwinStickPlayer<>CharacterBody2D<><>0<>0<><>::
+main_menu.gd::GDScript::6465113128795128583::1785981893::0::1::::MainMenu<>Control<><>0<>0<><>::
+scene_cursor.gd::GDScript::2851200552436028869::1785982885::0::1::::SceneCursor<>Node<><>0<>0<><>::
+upgrade_pool.gd::GDScript::7578625144122020052::1785967448::0::1::::UpgradePool<>Resource<><>0<>0<><>::
+upgrade_definition.gd::GDScript::7206613348488697428::1785967426::0::1::::UpgradeDefinition<>Resource<><>0<>0<><>::
+upgrade_effect.tscn::PackedScene::4453709227882388940::1785967448::0::1::::<><><>0<>0<><>::
+upgrade_effect.gd::GDScript::8248857342110345983::1785967404::0::1::::UpgradeEffect<>Resource<><>0<>0<><>::
+spread_shooter_enemy.gd::GDScript::4550163114564806438::1785981439::0::1::::SpreadShooterEnemy<>ChaserEnemy<><>0<>0<><>::
+upgrade_shop.gd::GDScript::42734229498672698::1785967738::0::1::::UpgradeShop<>Control<><>0<>0<><>::
+wave_manager.gd::GDScript::8832080253879713903::1785981465::0::1::::WaveManager<>Node<><>0<>0<><>::
+::res://upgrades/::1785980843
+overclocked.tres::Resource/UpgradeDefinition::3077833946823622094::1785980843::0::1::::<><><>0<>0<><>::uid://dpr2qfnjtvv40::::res://scripts/upgrade_effect.gd<>uid://daw64srhp0umu::::res://scripts/upgrade_definition.gd
+glass_cannon.tres::Resource/UpgradeDefinition::8535692510213288773::1785980826::0::1::::<><><>0<>0<><>::uid://dpr2qfnjtvv40::::res://scripts/upgrade_effect.gd<>uid://daw64srhp0umu::::res://scripts/upgrade_definition.gd
+quick_charge.tres::Resource/UpgradeDefinition::7370429250141449807::1785972546::0::1::::<><><>0<>0<><>::uid://dpr2qfnjtvv40::::res://scripts/upgrade_effect.gd<>uid://daw64srhp0umu::::res://scripts/upgrade_definition.gd
+lightning.tres::Resource/UpgradeDefinition::3500530730361115254::1785980835::0::1::::<><><>0<>0<><>::uid://dpr2qfnjtvv40::::res://scripts/upgrade_effect.gd<>uid://daw64srhp0umu::::res://scripts/upgrade_definition.gd
+wake_up.tres::Resource/UpgradeDefinition::5602538585503133902::1785972573::0::1::::<><><>0<>0<><>::uid://dpr2qfnjtvv40::::res://scripts/upgrade_effect.gd<>uid://daw64srhp0umu::::res://scripts/upgrade_definition.gd

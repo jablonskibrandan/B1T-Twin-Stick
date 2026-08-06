@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="UpgradeDefinition" format=3 uid="uid://ddaj5mhgwecjv"]
+
+[ext_resource type="Script" uid="uid://dpr2qfnjtvv40" path="res://scripts/upgrade_effect.gd" id="1_oxoxl"]
+[ext_resource type="Script" uid="uid://daw64srhp0umu" path="res://scripts/upgrade_definition.gd" id="2_61tw3"]
+
+[sub_resource type="Resource" id="Resource_jkv2x"]
+script = ExtResource("1_oxoxl")
+property_name = &"maximum_charge_time"
+operation = 1
+value = 0.75
+use_minimum = true
+minimum_value = 0.3
+metadata/_custom_type_script = "uid://dpr2qfnjtvv40"
+
+[sub_resource type="Resource" id="Resource_gqmmt"]
+script = ExtResource("1_oxoxl")
+property_name = &"maximum_charge_damage_multiplier"
+operation = 1
+value = 0.8
+metadata/_custom_type_script = "uid://dpr2qfnjtvv40"
+
+[resource]
+script = ExtResource("2_61tw3")
+upgrade_id = &"quick_charge"
+title = "Quick Charge"
+benefit_text = "Charge time becomes 25% shorter"
+downside_text = "Maximum charged-shot damage becomes 20% lower"
+maximum_stacks = 3
+effects = Array[ExtResource("1_oxoxl")]([SubResource("Resource_jkv2x"), SubResource("Resource_gqmmt")])
+metadata/_custom_type_script = "uid://daw64srhp0umu"

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="UpgradeDefinition" format=3 uid="uid://bj36qfugiepja"]
+
+[ext_resource type="Script" uid="uid://dpr2qfnjtvv40" path="res://scripts/upgrade_effect.gd" id="1_dg1a7"]
+[ext_resource type="Script" uid="uid://daw64srhp0umu" path="res://scripts/upgrade_definition.gd" id="2_qipyj"]
+
+[sub_resource type="Resource" id="Resource_ff1oh"]
+script = ExtResource("1_dg1a7")
+property_name = &"shots_per_second"
+value = 2.0
+metadata/_custom_type_script = "uid://dpr2qfnjtvv40"
+
+[sub_resource type="Resource" id="Resource_trceg"]
+script = ExtResource("1_dg1a7")
+property_name = &"move_speed"
+value = -30.0
+use_minimum = true
+minimum_value = 150.0
+metadata/_custom_type_script = "uid://dpr2qfnjtvv40"
+
+[resource]
+script = ExtResource("2_qipyj")
+upgrade_id = &"overclocked"
+title = "OverClocked"
+benefit_text = "2.0 shots per second"
+downside_text = "30 movement speed"
+minimum_wave = 3
+maximum_stacks = 2
+effects = Array[ExtResource("1_dg1a7")]([SubResource("Resource_ff1oh"), SubResource("Resource_trceg")])
+metadata/_custom_type_script = "uid://daw64srhp0umu"

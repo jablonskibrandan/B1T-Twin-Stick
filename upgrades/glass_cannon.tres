@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="UpgradeDefinition" format=3 uid="uid://dtu0uxq7s0sif"]
+
+[ext_resource type="Script" uid="uid://dpr2qfnjtvv40" path="res://scripts/upgrade_effect.gd" id="1_ec7xf"]
+[ext_resource type="Script" uid="uid://daw64srhp0umu" path="res://scripts/upgrade_definition.gd" id="2_aswdn"]
+
+[sub_resource type="Resource" id="Resource_jbj1t"]
+script = ExtResource("1_ec7xf")
+property_name = &"normal_shot_damage_multiplier"
+operation = 1
+value = 1.75
+metadata/_custom_type_script = "uid://dpr2qfnjtvv40"
+
+[sub_resource type="Resource" id="Resource_muem4"]
+script = ExtResource("1_ec7xf")
+property_name = &"maximum_charge_damage_multiplier"
+operation = 1
+value = 1.25
+metadata/_custom_type_script = "uid://dpr2qfnjtvv40"
+
+[sub_resource type="Resource" id="Resource_dp3eg"]
+script = ExtResource("1_ec7xf")
+effect_type = 1
+value = -1.0
+maximum_health_change = -1
+metadata/_custom_type_script = "uid://dpr2qfnjtvv40"
+
+[resource]
+script = ExtResource("2_aswdn")
+upgrade_id = &"glass_cannon"
+title = "Glass Cannon"
+benefit_text = "75% normal-shot damage and +25% charged damage"
+downside_text = "1 maximum HP"
+maximum_stacks = 2
+effects = Array[ExtResource("1_ec7xf")]([SubResource("Resource_jbj1t"), SubResource("Resource_muem4"), SubResource("Resource_dp3eg")])
+metadata/_custom_type_script = "uid://daw64srhp0umu"

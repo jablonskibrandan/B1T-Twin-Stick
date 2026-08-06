@@ -85,7 +85,7 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[node name="UpgradeShop" type="Control" unique_id=730692879]
+[node name="UpgradeShop" type="Control" unique_id=730692879 node_paths=PackedStringArray("title_label", "subtitle_label", "option_one_button", "option_two_button", "option_three_button")]
 process_mode = 3
 visible = false
 layout_mode = 3
@@ -95,6 +95,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_v8ny2")
+title_label = NodePath("Panel/MarginContainer/VBoxContainer/Title")
+subtitle_label = NodePath("Panel/MarginContainer/VBoxContainer/Subtitle")
+option_one_button = NodePath("Panel/MarginContainer/VBoxContainer/FireRateButton")
+option_two_button = NodePath("Panel/MarginContainer/VBoxContainer/MoveSpeedButton")
+option_three_button = NodePath("Panel/MarginContainer/VBoxContainer/ChargeButton")
 
 [node name="Background" type="ColorRect" parent="." unique_id=2075756535]
 layout_mode = 1
@@ -206,10 +211,3 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_button_disabled")
 theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
 text = "POWER SHOT   +DAMAGE AND +1 PIERCE"
-
-[node name="Footer" type="Label" parent="Panel/MarginContainer/VBoxContainer" unique_id=1387129012]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.533333, 0.541176, 0.721569, 1)
-theme_override_font_sizes/font_size = 14
-text = "CLICK AN UPGRADE  •  CONTROLLER: LEFT STICK + A"
-horizontal_alignment = 1

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="UpgradeDefinition" format=3 uid="uid://bp4xh2r63ubhe"]
+
+[ext_resource type="Script" uid="uid://dpr2qfnjtvv40" path="res://scripts/upgrade_effect.gd" id="1_887br"]
+[ext_resource type="Script" uid="uid://daw64srhp0umu" path="res://scripts/upgrade_definition.gd" id="2_nggbb"]
+
+[sub_resource type="Resource" id="Resource_y6deb"]
+script = ExtResource("1_887br")
+property_name = &"move_speed"
+value = 25.0
+metadata/_custom_type_script = "uid://dpr2qfnjtvv40"
+
+[sub_resource type="Resource" id="Resource_og1vs"]
+script = ExtResource("1_887br")
+target = 1
+property_name = &"passive_sleep_per_second"
+value = 0.45
+metadata/_custom_type_script = "uid://dpr2qfnjtvv40"
+
+[resource]
+script = ExtResource("2_nggbb")
+upgrade_id = &"lightning_greaves"
+title = "Lightning Greaves"
+benefit_text = "20 movement speed"
+downside_text = "Passive sleepiness increases 0.45 faster per second"
+effects = Array[ExtResource("1_887br")]([SubResource("Resource_y6deb"), SubResource("Resource_og1vs")])
+metadata/_custom_type_script = "uid://daw64srhp0umu"

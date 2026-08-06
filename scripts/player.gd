@@ -1,7 +1,7 @@
 class_name TwinStickPlayer
 extends CharacterBody2D
 
-
+signal charged_shot_fired(charge_ratio: float)
 signal health_changed(current_health: int, maximum_health: int)
 signal hit(damage: int)
 signal died
@@ -73,6 +73,7 @@ var charged_shot_recovery: float = 0.35
 	projectile_container_path
 )
 
+var controls_enabled: bool = true
 
 var current_health: int
 
@@ -91,11 +92,19 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	shoot_cooldown = maxf(0.0, shoot_cooldown - delta)
+	shoot_cooldown = maxf(
+		0.0,
+		shoot_cooldown - delta
+	)
+
 	invulnerability_remaining = maxf(
 		0.0,
 		invulnerability_remaining - delta
 	)
+
+	if not controls_enabled:
+		velocity = Vector2.ZERO
+		return
 
 	_read_movement()
 	_read_aim()
@@ -104,7 +113,6 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	_keep_inside_arena()
-
 
 func _read_movement() -> void:
 	var move_input := Input.get_vector(
@@ -223,10 +231,12 @@ func _fire_charged_shot() -> void:
 		charge_ratio
 	)
 
+	# Tell the sleep system that a charged shot was fired.
+	charged_shot_fired.emit(charge_ratio)
+
 	shoot_cooldown = charged_shot_recovery
 	_reset_charged_shot()
-
-
+	
 func _spawn_bullet(
 	damage_multiplier: float,
 	speed_multiplier: float,
@@ -390,4 +400,32 @@ func _flash_after_hit() -> void:
 		"modulate",
 		Color("57e6ff"),
 		0.18
+	)
+	
+func set_controls_enabled(enabled: bool) -> void:
+	controls_enabled = enabled
+
+	if not enabled:
+		velocity = Vector2.ZERO
+		_reset_charged_shot()
+
+
+func change_maximum_health(
+	amount: int,
+	heal_amount: int = 0
+) -> void:
+	maximum_health = maxi(
+		1,
+		maximum_health + amount
+	)
+
+	current_health = clampi(
+		current_health + heal_amount,
+		1,
+		maximum_health
+	)
+
+	health_changed.emit(
+		current_health,
+		maximum_health
 	)

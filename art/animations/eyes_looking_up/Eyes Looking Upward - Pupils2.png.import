@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvkw65ayhya82"
-path="res://.godot/imported/Eyes Looking Up3.png-4b3f900df56d09f730f8299511c17056.ctex"
+uid="uid://dneiak55mnymu"
+path="res://.godot/imported/Eyes Looking Upward - Pupils2.png-d585657af65a8171dffc3db5cfd9071a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/animations/eyes_looking_up/Eyes Looking Up3.png"
-dest_files=["res://.godot/imported/Eyes Looking Up3.png-4b3f900df56d09f730f8299511c17056.ctex"]
+source_file="res://art/animations/eyes_looking_up/Eyes Looking Upward - Pupils2.png"
+dest_files=["res://.godot/imported/Eyes Looking Upward - Pupils2.png-d585657af65a8171dffc3db5cfd9071a.ctex"]
 
 [params]
 

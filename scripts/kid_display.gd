@@ -5,10 +5,32 @@ extends Control
 signal sleepiness_changed(current_sleepiness: float, maximum_sleepiness: float)
 signal fell_asleep
 
+
+@export_category("Charged Shot Sleep Cost")
+
+## Sleep added even when releasing with almost no charge.
+@export_range(0.0, 100.0, 0.5)
+var minimum_charged_shot_sleep: float = 3.0
+
+## Sleep added when releasing at full charge.
+@export_range(0.0, 100.0, 0.5)
+var maximum_charged_shot_sleep: float = 11.0
+## How much the passive rate increases every second.
+## Example: 0.08 means the rate rises by 0.08 each second.
+@export_range(0.0, 2.0, 0.01)
+var sleep_rate_acceleration: float = 0.08
+
+## Prevents the passive rate from increasing forever.
+@export_range(0.0, 50.0, 0.1)
+var maximum_passive_sleep_rate: float = 6.0
 @export_category("Sleep Loop")
+## Initial sleep gained each second.
+@export_range(0.0, 20.0, 0.1)
+var passive_sleep_per_second: float = 2.5
 @export var maximum_sleepiness: float = 100.0
-@export var passive_sleep_per_second: float = 2.1
 @export var sleep_per_player_hit: float = 12.0
+
+var current_passive_sleep_rate: float = 0.0
 
 @onready var left_eye: Polygon2D = $Kid/Head/LeftEye
 @onready var right_eye: Polygon2D = $Kid/Head/RightEye
@@ -23,12 +45,22 @@ var sleeping: bool = false
 func _ready() -> void:
 	_update_visuals()
 	sleepiness_changed.emit(sleepiness, maximum_sleepiness)
+	current_passive_sleep_rate = passive_sleep_per_second
 
 
 func _process(delta: float) -> void:
 	if sleeping:
 		return
-	add_sleepiness(passive_sleep_per_second * delta)
+		
+	current_passive_sleep_rate = minf(
+		current_passive_sleep_rate
+		+ sleep_rate_acceleration * delta,
+		maximum_passive_sleep_rate
+	)
+
+	add_sleepiness(
+		current_passive_sleep_rate * delta
+	)
 
 
 func add_sleepiness(amount: float) -> void:
@@ -78,3 +110,20 @@ func _update_visuals() -> void:
 		state_label.text = "BARELY AWAKE"
 	else:
 		state_label.text = "ASLEEP"
+		
+func on_charged_shot_fired(
+	charge_ratio: float
+) -> void:
+	var clamped_charge := clampf(
+		charge_ratio,
+		0.0,
+		1.0
+	)
+
+	var sleep_cost := lerpf(
+		minimum_charged_shot_sleep,
+		maximum_charged_shot_sleep,
+		clamped_charge
+	)
+
+	add_sleepiness(sleep_cost)
