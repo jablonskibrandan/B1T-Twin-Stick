@@ -1,20 +1,84 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://cvr85y6rssth5"]
 
-[ext_resource type="Script" path="res://scripts/bullet.gd" id="1_bullet"]
+[ext_resource type="Script" uid="uid://dt0c67avnw65i" path="res://scripts/bullet.gd" id="1_bullet"]
+[ext_resource type="Texture2D" uid="uid://lgg50smumdqu" path="res://art/animations/bullet/Bullet_7frames_24x16.png" id="2_y25gk"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bullet"]
-radius = 5.0
+radius = 5.0990195
 
-[node name="Bullet" type="Area2D"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_l5glv"]
+atlas = ExtResource("2_y25gk")
+region = Rect2(0, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eoqba"]
+atlas = ExtResource("2_y25gk")
+region = Rect2(24, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qncy5"]
+atlas = ExtResource("2_y25gk")
+region = Rect2(48, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tamys"]
+atlas = ExtResource("2_y25gk")
+region = Rect2(72, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_26lx3"]
+atlas = ExtResource("2_y25gk")
+region = Rect2(96, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1cfmv"]
+atlas = ExtResource("2_y25gk")
+region = Rect2(120, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k76ql"]
+atlas = ExtResource("2_y25gk")
+region = Rect2(144, 0, 24, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dmehe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l5glv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eoqba")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qncy5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tamys")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_26lx3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1cfmv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k76ql")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Bullet" type="Area2D" unique_id=1259108675]
 collision_layer = 4
 collision_mask = 2
-monitoring = true
 monitorable = false
 script = ExtResource("1_bullet")
 
-[node name="Visual" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(10, 0, -5, -4, -5, 4)
+[node name="Visual" type="Polygon2D" parent="." unique_id=296491156]
+visible = false
 color = Color(1, 0.941176, 0.431373, 1)
+polygon = PackedVector2Array(10, 0, -5, -4, -5, 4)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1338411167]
+position = Vector2(-4, 0)
 shape = SubResource("CircleShape2D_bullet")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=911877792]
+sprite_frames = SubResource("SpriteFrames_dmehe")
+frame_progress = 0.72176427
+speed_scale = 5.0

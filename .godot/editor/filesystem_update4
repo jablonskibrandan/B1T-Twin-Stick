@@ -18,3 +18,10 @@ res://scenes/main_menu.tscn
 res://scripts/scene_cursor.gd
 res://scripts/kid_display.gd
 res://scripts/main.gd
+res://scenes/kid_display.tscn
+res://scripts/sleepy_eyes.gd
+res://scenes/enemy.tscn
+res://scenes/spread_shooter_enemy.tscn
+res://scenes/explosion.tscn
+res://scripts/explosion.gd
+res://scenes/bullet.tscn

@@ -6,38 +6,32 @@ extends Node2D
 @export var ray_count: int = 10
 
 var elapsed: float = 0.0
-
-
+@export var animation_name: StringName = &"explode"
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 func _ready() -> void:
-	rotation = randf_range(0.0, TAU)
-	queue_redraw()
-
-
-func _process(delta: float) -> void:
-	elapsed += delta
-	queue_redraw()
-	if elapsed >= duration:
+	if animated_sprite.sprite_frames == null:
+		push_error(
+			"DeathExplosion: AnimatedSprite2D has no SpriteFrames."
+		)
 		queue_free()
+		return
 
+	if not animated_sprite.sprite_frames.has_animation(
+		animation_name
+	):
+		push_error(
+			"DeathExplosion: Animation '%s' does not exist."
+			% animation_name
+		)
+		queue_free()
+		return
 
-func _draw() -> void:
-	var progress := clampf(elapsed / duration, 0.0, 1.0)
-	var radius := lerpf(4.0, maximum_radius, progress)
-	var alpha := 1.0 - progress
-
-	draw_circle(Vector2.ZERO, radius * 0.42, Color(1.0, 1.0, 1.0, alpha))
-	draw_arc(
-		Vector2.ZERO,
-		radius,
-		0.0,
-		TAU,
-		32,
-		Color(1.0, 0.66, 0.18, alpha),
-		6.0
+	animated_sprite.animation_finished.connect(
+		_on_animation_finished
 	)
 
-	for index in ray_count:
-		var angle := TAU * float(index) / float(ray_count)
-		var inner := Vector2.from_angle(angle) * radius * 0.55
-		var outer := Vector2.from_angle(angle) * radius * 1.35
-		draw_line(inner, outer, Color(1.0, 0.92, 0.45, alpha), 4.0)
+	animated_sprite.play(animation_name)
+
+
+func _on_animation_finished() -> void:
+	queue_free()

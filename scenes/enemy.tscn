@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://4bs4xv6hdxpb"]
 
 [ext_resource type="Script" uid="uid://dn4n65xe4wctk" path="res://scripts/enemy.gd" id="1_enemy"]
+[ext_resource type="Texture2D" uid="uid://cepctcdqdkfi3" path="res://art/enemies/Bat.png" id="2_md0e3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_enemy"]
 radius = 17.0
@@ -12,11 +13,16 @@ monitoring = false
 script = ExtResource("1_enemy")
 
 [node name="Visual" type="Polygon2D" parent="." unique_id=369437154]
+visible = false
 color = Color(1, 0.364706, 0.560784, 1)
 polygon = PackedVector2Array(18, 0, 9, -16, -9, -16, -18, 0, -9, 16, 9, 16)
 
 [node name="Eye" type="Polygon2D" parent="." unique_id=1813431022]
+visible = false
 polygon = PackedVector2Array(8, 0, -2, -5, -2, 5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2035070684]
 shape = SubResource("CircleShape2D_enemy")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=630185289]
+texture = ExtResource("2_md0e3")

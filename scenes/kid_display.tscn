@@ -1,80 +1,12 @@
 [gd_scene format=3 uid="uid://mg6dgn0v1msf"]
 
 [ext_resource type="Script" uid="uid://djg2vig3xt5fc" path="res://scripts/kid_display.gd" id="1_kid"]
-[ext_resource type="Texture2D" uid="uid://c80dsga5j1t1u" path="res://art/animations/eyes_closing/Eyes Closing1.png" id="2_ord82"]
-[ext_resource type="Texture2D" uid="uid://d2n0i47xv3x20" path="res://art/animations/eyes_closing/Eyes Closing2.png" id="3_bax62"]
-[ext_resource type="Texture2D" uid="uid://ct00yh6fq0fa2" path="res://art/animations/eyes_closing/Eyes Closing3.png" id="4_ywswc"]
-[ext_resource type="Texture2D" uid="uid://1wgk8amc6kck" path="res://art/animations/eyes_closing/Eyes Closing4.png" id="5_u6brl"]
-[ext_resource type="Texture2D" uid="uid://by7vhuncurvio" path="res://art/animations/eyes_closing/Eyes Closing5.png" id="6_slqqg"]
-[ext_resource type="Texture2D" uid="uid://cgshrdn2t0efr" path="res://art/animations/eyes_closing/Eyes Closing6.png" id="7_xi7op"]
-[ext_resource type="Texture2D" uid="uid://gqiutsemo44h" path="res://art/animations/eyes_closing/Eyes Closing7.png" id="8_cd68h"]
-[ext_resource type="Texture2D" uid="uid://bi1exvb6y0tl" path="res://art/animations/eyes_closing/Eyes Closing8.png" id="9_qkqj4"]
-[ext_resource type="Texture2D" uid="uid://ddtpnlciyaopy" path="res://art/animations/eyes_looking_up/Eyes Looking Up1.png" id="10_d40pc"]
-[ext_resource type="Texture2D" uid="uid://bcf6mgeqh1dli" path="res://art/animations/eyes_looking_up/Eyes Looking Up2.png" id="11_ivlky"]
-[ext_resource type="Texture2D" uid="uid://dvkw65ayhya82" path="res://art/animations/eyes_looking_up/Eyes Looking Up3.png" id="12_mcrw3"]
-[ext_resource type="Texture2D" uid="uid://u6fdx208ad6n" path="res://art/animations/eyes_looking_up/Eyes Looking Up4.png" id="13_31pk3"]
-
-[sub_resource type="Animation" id="Animation_f8ati"]
-resource_name = "eyes_closing"
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_h376s"]
-_data = {
-&"eyes_closing": SubResource("Animation_f8ati")
-}
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_dmehe"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("2_ord82")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_bax62")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_ywswc")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_u6brl")
-}, {
-"duration": 1.0,
-"texture": ExtResource("6_slqqg")
-}, {
-"duration": 1.0,
-"texture": ExtResource("7_xi7op")
-}, {
-"duration": 1.0,
-"texture": ExtResource("8_cd68h")
-}, {
-"duration": 1.0,
-"texture": ExtResource("9_qkqj4")
-}],
-"loop": 1,
-"name": &"eyes_closing",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("10_d40pc")
-}, {
-"duration": 1.0,
-"texture": ExtResource("11_ivlky")
-}, {
-"duration": 1.0,
-"texture": ExtResource("12_mcrw3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("13_31pk3")
-}],
-"loop": 1,
-"name": &"eyes_looking_up",
-"speed": 5.0
-}, {
-"frames": [],
-"loop": 1,
-"name": &"eyes_turning_to_side",
-"speed": 5.0
-}]
+[ext_resource type="FontFile" uid="uid://bgdmrsfotl0ag" path="res://fonts/PressStart2P.ttf" id="2_7h34b"]
+[ext_resource type="Texture2D" uid="uid://como8k3nhu2s7" path="res://art/animations/eyes_looking_up/Eyes Looking Upward - Pupils1.png" id="2_gwv55"]
+[ext_resource type="Script" uid="uid://4jocncxdj21f" path="res://scripts/sleepy_eyes.gd" id="2_mlj7j"]
+[ext_resource type="Texture2D" uid="uid://dp0ulipyodp0i" path="res://art/animations/eyes_looking_up_no_pupils/Eyes Looking Upward - No Pupils1.png" id="3_gijdv"]
+[ext_resource type="Texture2D" uid="uid://b1vso3fo8lqeb" path="res://art/animations/eyes_looking_up_no_pupils/Eyes Looking Upward - No Pupils2.png" id="4_7h34b"]
+[ext_resource type="Texture2D" uid="uid://bagqxny3g4k15" path="res://art/animations/eyes_looking_up_no_pupils/Eyes Looking Upward - No Pupils3.png" id="5_r1ksg"]
 
 [node name="KidDisplay" type="Control" unique_id=1291443469]
 layout_mode = 3
@@ -93,7 +25,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.0509804, 0.0352941, 0.105882, 1)
+color = Color(0, 0, 0, 1)
 
 [node name="Floor" type="ColorRect" parent="." unique_id=917593394]
 layout_mode = 0
@@ -101,7 +33,7 @@ offset_top = 205.0
 offset_right = 1280.0
 offset_bottom = 260.0
 mouse_filter = 2
-color = Color(0.101961, 0.0784314, 0.168627, 1)
+color = Color(0, 0, 0, 1)
 
 [node name="Moon" type="Polygon2D" parent="." unique_id=672672994]
 visible = false
@@ -125,6 +57,7 @@ color = Color(0.454902, 0.921569, 1, 0.42)
 polygon = PackedVector2Array(900, 74, 900, 188, 305, 160, 305, 92)
 
 [node name="Kid" type="Node2D" parent="." unique_id=1045801497]
+visible = false
 position = Vector2(250, 118)
 
 [node name="Body" type="Polygon2D" parent="Kid" unique_id=1733127182]
@@ -167,7 +100,6 @@ offset_top = 10.0
 offset_right = 280.0
 offset_bottom = 152.0
 mouse_filter = 2
-color = Color(0.156863, 0.184314, 0.419608, 1)
 
 [node name="ScreenFlash" type="ColorRect" parent="GameScreen" unique_id=767501687]
 modulate = Color(1, 1, 1, 0)
@@ -185,17 +117,35 @@ offset_left = 592.0
 offset_top = 64.0
 offset_right = 858.0
 offset_bottom = 113.0
-theme_override_colors/font_color = Color(1, 0.827451, 0.352941, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_7h34b")
 theme_override_font_sizes/font_size = 28
 text = "AWAKE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=858112579]
-libraries/ = SubResource("AnimationLibrary_h376s")
+[node name="Eyes" type="Node2D" parent="." unique_id=3139903 node_paths=PackedStringArray("pupils", "eyelids_current", "eyelids_next", "look_origin")]
+script = ExtResource("2_mlj7j")
+pupils = NodePath("Pupils")
+eyelids_current = NodePath("EyelidsCurrent")
+eyelids_next = NodePath("EyelidsNext")
+look_origin = NodePath("LookOrigin")
+open_eyes_texture = ExtResource("3_gijdv")
+half_closed_eyes_texture = ExtResource("4_7h34b")
+closed_eyes_texture = ExtResource("5_r1ksg")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1406687993]
-visible = false
-sprite_frames = SubResource("SpriteFrames_dmehe")
-animation = &"eyes_turning_to_side"
-frame_progress = 0.11466333
+[node name="LookOrigin" type="Marker2D" parent="Eyes" unique_id=1315404648]
+position = Vector2(250, 115)
+
+[node name="Pupils" type="Sprite2D" parent="Eyes" unique_id=107016704]
+position = Vector2(251, 118)
+texture = ExtResource("2_gwv55")
+
+[node name="EyelidsCurrent" type="Sprite2D" parent="Eyes" unique_id=1893241193]
+z_index = 1
+position = Vector2(250, 118)
+texture = ExtResource("3_gijdv")
+
+[node name="EyelidsNext" type="Sprite2D" parent="Eyes" unique_id=508965691]
+z_index = 2
+position = Vector2(1, 0)

@@ -1,6 +1,104 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://db3pmabsrg017"]
 
-[ext_resource type="Script" path="res://scripts/explosion.gd" id="1_explosion"]
+[ext_resource type="Script" uid="uid://cdyb46h8m6jf5" path="res://scripts/explosion.gd" id="1_explosion"]
+[ext_resource type="Texture2D" uid="uid://tfj03pwomibx" path="res://art/animations/explosion/explosion_12frames_56x59.png" id="2_nfeox"]
 
-[node name="Explosion" type="Node2D"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_aw4cw"]
+atlas = ExtResource("2_nfeox")
+region = Rect2(0, 0, 56, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3el85"]
+atlas = ExtResource("2_nfeox")
+region = Rect2(56, 0, 56, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hbmxj"]
+atlas = ExtResource("2_nfeox")
+region = Rect2(112, 0, 56, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfoey"]
+atlas = ExtResource("2_nfeox")
+region = Rect2(168, 0, 56, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v8gpv"]
+atlas = ExtResource("2_nfeox")
+region = Rect2(224, 0, 56, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cun36"]
+atlas = ExtResource("2_nfeox")
+region = Rect2(280, 0, 56, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vk406"]
+atlas = ExtResource("2_nfeox")
+region = Rect2(336, 0, 56, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jttm"]
+atlas = ExtResource("2_nfeox")
+region = Rect2(392, 0, 56, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6smmu"]
+atlas = ExtResource("2_nfeox")
+region = Rect2(448, 0, 56, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l208b"]
+atlas = ExtResource("2_nfeox")
+region = Rect2(504, 0, 56, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dvsvq"]
+atlas = ExtResource("2_nfeox")
+region = Rect2(560, 0, 56, 59)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4hpr0"]
+atlas = ExtResource("2_nfeox")
+region = Rect2(616, 0, 56, 59)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dmehe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aw4cw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3el85")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hbmxj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfoey")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v8gpv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cun36")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vk406")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4jttm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6smmu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l208b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dvsvq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4hpr0")
+}],
+"loop": 0,
+"name": &"explode",
+"speed": 7.0
+}]
+
+[node name="Explosion" type="Node2D" unique_id=612332385]
 script = ExtResource("1_explosion")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1912436991]
+sprite_frames = SubResource("SpriteFrames_dmehe")
+animation = &"explode"
+speed_scale = 1.25
