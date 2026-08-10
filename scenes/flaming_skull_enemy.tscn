@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://1kqoop14fvxy"]
+
+[ext_resource type="Script" uid="uid://dn4n65xe4wctk" path="res://scripts/enemy.gd" id="1_enemy"]
+[ext_resource type="Texture2D" uid="uid://cm28vrvepkmab" path="res://art/enemies/Flaming Skull - simple.png" id="2_skull"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_skull"]
+radius = 21.095022
+
+[node name="FlamingSkullEnemy" type="Area2D" unique_id=1568161989]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_enemy")
+maximum_health = 1
+move_speed = 240.0
+attack_distance = 26.0
+attack_cooldown = 0.72
+score_value = 160
+wake_amount = 8.0
+face_target = false
+separation_radius = 42.0
+separation_strength = 145.0
+
+[node name="Visual" type="Polygon2D" parent="." unique_id=236948476]
+visible = false
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=222372043]
+shape = SubResource("CircleShape2D_skull")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2047756801]
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("2_skull")

@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://j0kswmyx1cyu" path="res://scenes/tank_enemy.tscn" id="7_choun"]
 [ext_resource type="PackedScene" uid="uid://mg6dgn0v1msf" path="res://scenes/kid_display.tscn" id="7_kid"]
 [ext_resource type="PackedScene" uid="uid://bn3iqsrprt41a" path="res://scenes/spread_shooter_enemy.tscn" id="8_choun"]
+[ext_resource type="PackedScene" path="res://scenes/flaming_skull_enemy.tscn" id="9_flaming_skull"]
 [ext_resource type="PackedScene" uid="uid://b3t2p5u30k02x" path="res://scenes/upgrade_shop.tscn" id="8_tipki"]
 [ext_resource type="FontFile" uid="uid://bgdmrsfotl0ag" path="res://fonts/PressStart2P.ttf" id="10_gqmmt"]
 [ext_resource type="Script" uid="uid://df8e34kde83b1" path="res://scripts/upgrade_pool.gd" id="11_eb6dy"]
@@ -83,6 +84,7 @@ script = ExtResource("4_wave")
 melee_enemy_scene = ExtResource("5_enemy")
 tank_enemy_scene = ExtResource("7_choun")
 ranged_enemy_scene = ExtResource("8_choun")
+flaming_skull_enemy_scene = ExtResource("9_flaming_skull")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1249321594]
 process_mode = 1

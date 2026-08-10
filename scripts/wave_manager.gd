@@ -29,6 +29,7 @@ signal upgrade_shop_occurs(
 @export var melee_enemy_scene: PackedScene
 @export var tank_enemy_scene: PackedScene
 @export var ranged_enemy_scene: PackedScene
+@export var flaming_skull_enemy_scene: PackedScene
 
 
 @export_category("Node References")
@@ -96,6 +97,11 @@ var tank_unlock_wave: int = 3
 ## Ranged enemies become eligible starting on this wave.
 @export_range(1, 100, 1)
 var ranged_unlock_wave: int = 4
+
+## Flaming skulls become eligible starting on this wave.
+## They are fragile, but much faster than the normal chaser.
+@export_range(1, 100, 1)
+var flaming_skull_unlock_wave: int = 5
 
 
 @export_category("Wave Scaling")
@@ -227,7 +233,8 @@ func _build_wave_composition() -> Array[PackedScene]:
 	var enemy_counts := {
 		&"melee": 0,
 		&"tank": 0,
-		&"ranged": 0
+		&"ranged": 0,
+		&"flaming_skull": 0
 	}
 
 	# Guarantee that the player sees each special enemy
@@ -248,6 +255,15 @@ func _build_wave_composition() -> Array[PackedScene]:
 	):
 		composition.append(ranged_enemy_scene)
 		enemy_counts[&"ranged"] += 1
+		remaining_budget -= 2
+
+	if (
+		wave_number == flaming_skull_unlock_wave
+		and flaming_skull_enemy_scene != null
+		and remaining_budget >= 2
+	):
+		composition.append(flaming_skull_enemy_scene)
+		enemy_counts[&"flaming_skull"] += 1
 		remaining_budget -= 2
 
 	while (
@@ -357,6 +373,31 @@ func _get_spawn_candidates(
 			"weight": ranged_weight
 		})
 
+	# Flaming skull:
+	# Fast pressure enemy. It stays relatively uncommon and capped so
+	# multiple high-speed enemies do not overwhelm the player at once.
+	if (
+		flaming_skull_enemy_scene != null
+		and wave_number >= flaming_skull_unlock_wave
+		and remaining_budget >= 2
+		and int(enemy_counts.get(&"flaming_skull", 0))
+			< _get_flaming_skull_limit()
+	):
+		var skull_weight := minf(
+			0.18
+			+ float(
+				wave_number - flaming_skull_unlock_wave
+			) * 0.025,
+			0.46
+		)
+
+		candidates.append({
+			"id": &"flaming_skull",
+			"scene": flaming_skull_enemy_scene,
+			"cost": 2,
+			"weight": skull_weight
+		})
+
 	return candidates
 
 
@@ -384,6 +425,23 @@ func _get_ranged_limit() -> int:
 			float(
 				maxi(0, wave_number - ranged_unlock_wave)
 			) / 3.0
+		)
+	)
+
+
+func _get_flaming_skull_limit() -> int:
+	# Waves 5–8: one skull maximum
+	# Waves 9–12: two maximum
+	# Waves 13–16: three maximum
+	return (
+		1
+		+ floori(
+			float(
+				maxi(
+					0,
+					wave_number - flaming_skull_unlock_wave
+				)
+			) / 4.0
 		)
 	)
 
