@@ -1,6 +1,64 @@
 [gd_scene format=3 uid="uid://clwthi1f4iu6j"]
 
 [ext_resource type="Script" uid="uid://baugg4ex4s4c" path="res://scripts/enemy_bullet.gd" id="1_d2qol"]
+[ext_resource type="Texture2D" uid="uid://lgg50smumdqu" path="res://art/animations/bullet/Bullet_7frames_24x16.png" id="2_qx7rs"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_38r62"]
+atlas = ExtResource("2_qx7rs")
+region = Rect2(0, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ckxic"]
+atlas = ExtResource("2_qx7rs")
+region = Rect2(24, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_02qb5"]
+atlas = ExtResource("2_qx7rs")
+region = Rect2(48, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0rhp8"]
+atlas = ExtResource("2_qx7rs")
+region = Rect2(72, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tqpqc"]
+atlas = ExtResource("2_qx7rs")
+region = Rect2(96, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v2l1h"]
+atlas = ExtResource("2_qx7rs")
+region = Rect2(120, 0, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_13kv7"]
+atlas = ExtResource("2_qx7rs")
+region = Rect2(144, 0, 24, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_715ky"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_38r62")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ckxic")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_02qb5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0rhp8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tqpqc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v2l1h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_13kv7")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dmehe"]
 radius = 5.0
@@ -9,7 +67,14 @@ radius = 5.0
 collision_layer = 9
 script = ExtResource("1_d2qol")
 
+[node name="Visual (updated by psy)" type="AnimatedSprite2D" parent="." unique_id=1712822006]
+position = Vector2(4, 0)
+sprite_frames = SubResource("SpriteFrames_715ky")
+autoplay = "default"
+frame_progress = 0.6737917
+
 [node name="Visual" type="Polygon2D" parent="." unique_id=1198383875]
+visible = false
 polygon = PackedVector2Array(10, 0, -6, -5, -6, 5)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=387926756]
