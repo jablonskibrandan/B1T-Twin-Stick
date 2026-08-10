@@ -1,11 +1,14 @@
+AudioStreamPlayer
+Node
+Sprite2D
+Label
+ColorRect
+Control
 AnimatedSprite2D
 AnimationTree
-Sprite2D
 Marker2D
 Node2D
-Node
 CollisionShape2D
 Polygon2D
 Area2D
 CollisionPolygon2D
-AnimationPlayer

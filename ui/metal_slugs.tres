@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="UpgradeDefinition" format=3 uid="uid://eghe0h53dh3u"]
+
+[ext_resource type="Script" uid="uid://dpr2qfnjtvv40" path="res://scripts/upgrade_effect.gd" id="1_nne4q"]
+[ext_resource type="Script" uid="uid://daw64srhp0umu" path="res://scripts/upgrade_definition.gd" id="2_3jvs2"]
+
+[sub_resource type="Resource" id="Resource_vxt0y"]
+script = ExtResource("1_nne4q")
+property_name = &"normal_shot_damage_multiplier"
+operation = 1
+value = 1.5
+metadata/_custom_type_script = "uid://dpr2qfnjtvv40"
+
+[sub_resource type="Resource" id="Resource_kln1h"]
+script = ExtResource("1_nne4q")
+property_name = &"shots_per_second"
+operation = 1
+value = 0.75
+metadata/_custom_type_script = "uid://dpr2qfnjtvv40"
+
+[resource]
+script = ExtResource("2_3jvs2")
+upgrade_id = &"metal_slugs"
+title = "Metal Slugs"
+benefit_text = "Normal shots deal 50% more damage"
+downside_text = "Fire 25% slower"
+maximum_stacks = 2
+effects = Array[ExtResource("1_nne4q")]([SubResource("Resource_vxt0y"), SubResource("Resource_kln1h")])
+metadata/_custom_type_script = "uid://daw64srhp0umu"

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://4bs4xv6hdxpb"]
 
 [ext_resource type="Script" uid="uid://dn4n65xe4wctk" path="res://scripts/enemy.gd" id="1_enemy"]
-[ext_resource type="Texture2D" uid="uid://cepctcdqdkfi3" path="res://art/enemies/Bat.png" id="2_md0e3"]
+[ext_resource type="Texture2D" uid="uid://xvyprfpq6iby" path="res://art/enemies/Heat Seeking Missile - Simple.png" id="2_md0e3"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_enemy"]
 radius = 17.0
@@ -25,4 +25,5 @@ polygon = PackedVector2Array(8, 0, -2, -5, -2, 5)
 shape = SubResource("CircleShape2D_enemy")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=630185289]
+scale = Vector2(2.44, 2.480001)
 texture = ExtResource("2_md0e3")

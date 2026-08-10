@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="UpgradeDefinition" format=3 uid="uid://biffttkorarnb"]
+
+[ext_resource type="Script" uid="uid://dpr2qfnjtvv40" path="res://scripts/upgrade_effect.gd" id="1_54b0t"]
+[ext_resource type="Script" uid="uid://daw64srhp0umu" path="res://scripts/upgrade_definition.gd" id="2_omqp8"]
+
+[sub_resource type="Resource" id="Resource_bo11f"]
+script = ExtResource("1_54b0t")
+property_name = &"invulnerability_duration"
+value = 0.35
+metadata/_custom_type_script = "uid://dpr2qfnjtvv40"
+
+[sub_resource type="Resource" id="Resource_3xjlw"]
+script = ExtResource("1_54b0t")
+target = 1
+property_name = &"sleep_per_player_hit"
+operation = 1
+value = 1.3
+metadata/_custom_type_script = "uid://dpr2qfnjtvv40"
+
+[resource]
+script = ExtResource("2_omqp8")
+upgrade_id = &"pillow_armor"
+title = "Pillow Armor"
+benefit_text = " Gain 0.35 seconds more invincibility after being hit"
+downside_text = "Hits cause 30% more sleepiness"
+maximum_stacks = 2
+effects = Array[ExtResource("1_54b0t")]([SubResource("Resource_bo11f"), SubResource("Resource_3xjlw")])
+metadata/_custom_type_script = "uid://daw64srhp0umu"

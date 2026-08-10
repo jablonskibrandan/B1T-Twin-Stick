@@ -2,57 +2,90 @@ class_name SleepyEyes
 extends Node2D
 
 
+enum EyeState {
+	OPEN,
+	HALF_CLOSED,
+	CLOSED
+}
+
+
 @export_category("Eye Nodes")
 
+@export var pupil_mask: Sprite2D
 @export var pupils: Sprite2D
 @export var eyelids_current: Sprite2D
 @export var eyelids_next: Sprite2D
 @export var look_origin: Marker2D
+@export var eye_flash: CanvasItem
 
 
 @export_category("Eyelid Textures")
 
-## Eye-cover texture shown at 25% sleepiness.
 @export var open_eyes_texture: Texture2D
-
-## Eye-cover texture shown at 50% sleepiness.
 @export var half_closed_eyes_texture: Texture2D
-
-## Eye-cover texture shown at 100% sleepiness.
 @export var closed_eyes_texture: Texture2D
+
+
+@export_category("Eye Opening Masks")
+
+@export var open_mask_texture: Texture2D
+@export var half_closed_mask_texture: Texture2D
+@export var closed_mask_texture: Texture2D
+
+
+@export_category("Opacity")
+
+@export_range(0.0, 1.0, 0.05)
+var resting_opacity: float = 0.18
+
+@export_range(0.0, 1.0, 0.05)
+var alert_opacity: float = 1.0
+
+@export_range(0.0, 5.0, 0.05)
+var alert_hold_time: float = 0.45
+
+@export_range(0.05, 5.0, 0.05)
+var fade_duration: float = 0.85
 
 
 @export_category("Player Tracking")
 
-## This default is correct for:
-## Main/HUD/KidDisplay/Eyes -> Main/World/Player
 @export var player_path := NodePath("../../../World/Player")
 
-## Maximum movement of the combined pupil sprite.
 @export_range(0.0, 30.0, 0.1)
-var maximum_pupil_x: float = 4.0
+var maximum_pupil_x: float = 7.0
 
 @export_range(0.0, 30.0, 0.1)
-var maximum_pupil_y: float = 2.0
+var maximum_pupil_y: float = 4.0
 
 @export_range(0.1, 30.0, 0.1)
-var pupil_follow_speed: float = 10.0
+var pupil_follow_speed: float = 12.0
 
 
-@export_category("Transition")
+@export_category("Sleepy Eye Movement")
 
-## How quickly the visible eye state catches up to sleepiness.
-@export_range(0.1, 30.0, 0.1)
-var transition_speed: float = 5.0
+## As the eyelids close, the eyes should move less so they remain centered
+## inside the increasingly small eye opening.
+@export_range(0.0, 1.0, 0.05)
+var half_closed_movement_multiplier: float = 0.55
+
+@export_range(0.0, 1.0, 0.05)
+var closed_movement_multiplier: float = 0.12
 
 
-var target_sleep_ratio: float = 0.0
-var displayed_sleep_ratio: float = 0.0
+var current_eye_state: EyeState = EyeState.OPEN
 var pupil_rest_position := Vector2.ZERO
 var player: Node2D
+var opacity_tween: Tween
+var wake_flash_tween: Tween
 
 
 func _ready() -> void:
+	if pupil_mask == null:
+		push_error("SleepyEyes: Pupil Mask has not been assigned.")
+		set_process(false)
+		return
+
 	if pupils == null:
 		push_error("SleepyEyes: Pupils has not been assigned.")
 		set_process(false)
@@ -77,116 +110,136 @@ func _ready() -> void:
 
 	if player == null:
 		push_warning(
-			(
-				"SleepyEyes: Player was not found at '%s'. "
-				+ "The eyelids will still work, but the pupils will not track."
-			) % player_path
+			"SleepyEyes: Player was not found. Pupils will not track."
 		)
 
 	pupil_rest_position = pupils.position
 
-	# Force all layers to use the same alignment and position.
+	pupil_mask.centered = true
 	pupils.centered = true
 	eyelids_current.centered = true
 	eyelids_next.centered = true
 
-	eyelids_current.position = pupils.position
-	eyelids_next.position = pupils.position
+	# PupilMask is a fixed clipping stencil. Pupils move underneath it.
+	pupil_mask.position = Vector2.ZERO
+	pupils.position = pupil_rest_position
+	eyelids_current.position = Vector2.ZERO
+	eyelids_next.position = Vector2.ZERO
 
+	pupil_mask.z_index = 0
 	pupils.z_index = 0
 	eyelids_current.z_index = 1
 	eyelids_next.z_index = 2
 
-	displayed_sleep_ratio = target_sleep_ratio
-	_update_eyelid_textures(displayed_sleep_ratio)
+	if eye_flash != null:
+		eye_flash.z_index = 3
+		eye_flash.modulate.a = 0.0
+
+	modulate.a = resting_opacity
+	_apply_eye_state(EyeState.OPEN)
 
 
 func _process(delta: float) -> void:
-	var transition_weight := 1.0 - exp(
-		-transition_speed * delta
-	)
-
-	displayed_sleep_ratio = lerpf(
-		displayed_sleep_ratio,
-		target_sleep_ratio,
-		transition_weight
-	)
-
-	# Snap once close enough so 100% becomes exactly closed.
-	if absf(displayed_sleep_ratio - target_sleep_ratio) < 0.001:
-		displayed_sleep_ratio = target_sleep_ratio
-
-	_update_eyelid_textures(displayed_sleep_ratio)
-	_update_pupil_position(displayed_sleep_ratio, delta)
+	_update_pupil_position(delta)
 
 
-## Pass a value from 0.0 to 1.0.
 func set_sleepiness_ratio(new_ratio: float) -> void:
-	target_sleep_ratio = clampf(new_ratio, 0.0, 1.0)
+	var sleep_ratio := clampf(new_ratio, 0.0, 1.0)
+	var new_state := _get_eye_state(sleep_ratio)
+
+	if new_state == current_eye_state:
+		return
+
+	current_eye_state = new_state
+	_apply_eye_state(current_eye_state)
+	_show_state_change()
 
 
-func _update_eyelid_textures(sleep_ratio: float) -> void:
-	var blend_amount: float = 0.0
+func flash_wake_light() -> void:
+	if opacity_tween != null:
+		opacity_tween.kill()
 
-	# 0%: pupils/open-eye image only.
-	# 25%: first eyelid texture.
-	# 50%: second eyelid texture.
-	# 100%: fully closed texture.
-	if sleep_ratio <= 0.25:
-		eyelids_current.texture = null
-		eyelids_next.texture = open_eyes_texture
-		blend_amount = sleep_ratio / 0.25
-	elif sleep_ratio <= 0.50:
-		eyelids_current.texture = open_eyes_texture
-		eyelids_next.texture = half_closed_eyes_texture
-		blend_amount = (sleep_ratio - 0.25) / 0.25
-	else:
-		eyelids_current.texture = half_closed_eyes_texture
-		eyelids_next.texture = closed_eyes_texture
-		blend_amount = (sleep_ratio - 0.50) / 0.50
+	if wake_flash_tween != null:
+		wake_flash_tween.kill()
 
-	blend_amount = smoothstep(
-		0.0,
-		1.0,
-		clampf(blend_amount, 0.0, 1.0)
+	modulate.a = 1.0
+
+	if eye_flash != null:
+		eye_flash.modulate.a = 0.92
+
+	wake_flash_tween = create_tween()
+	wake_flash_tween.set_parallel(true)
+	wake_flash_tween.tween_property(
+		self,
+		"modulate:a",
+		resting_opacity,
+		0.34
 	)
 
-	var current_color := eyelids_current.modulate
-	current_color.a = 1.0
-	eyelids_current.modulate = current_color
+	if eye_flash != null:
+		wake_flash_tween.tween_property(
+			eye_flash,
+			"modulate:a",
+			0.0,
+			0.30
+		)
 
-	var next_color := eyelids_next.modulate
-	next_color.a = blend_amount
-	eyelids_next.modulate = next_color
 
-	# The eyelid textures render above the pupils. This final fade is
-	# only a safety measure near fully closed so no pupil pixels leak out.
-	var pupil_color := pupils.modulate
-	pupil_color.a = 1.0 - smoothstep(
-		0.90,
-		1.0,
-		sleep_ratio
+func _get_eye_state(sleep_ratio: float) -> EyeState:
+	if sleep_ratio < 0.33:
+		return EyeState.OPEN
+
+	if sleep_ratio < 0.66:
+		return EyeState.HALF_CLOSED
+
+	return EyeState.CLOSED
+
+
+func _apply_eye_state(state: EyeState) -> void:
+	eyelids_next.visible = false
+	eyelids_current.visible = true
+	pupils.visible = true
+
+	match state:
+		EyeState.OPEN:
+			eyelids_current.texture = open_eyes_texture
+			pupil_mask.texture = open_mask_texture
+
+		EyeState.HALF_CLOSED:
+			eyelids_current.texture = half_closed_eyes_texture
+			pupil_mask.texture = half_closed_mask_texture
+
+		EyeState.CLOSED:
+			eyelids_current.texture = closed_eyes_texture
+			pupil_mask.texture = closed_mask_texture
+
+
+func _show_state_change() -> void:
+	if opacity_tween != null:
+		opacity_tween.kill()
+
+	modulate.a = alert_opacity
+
+	opacity_tween = create_tween()
+	opacity_tween.tween_interval(alert_hold_time)
+	opacity_tween.tween_property(
+		self,
+		"modulate:a",
+		resting_opacity,
+		fade_duration
 	)
-	pupils.modulate = pupil_color
 
 
-func _update_pupil_position(
-	sleep_ratio: float,
-	delta: float
-) -> void:
+func _update_pupil_position(delta: float) -> void:
 	var target_position := pupil_rest_position
 
 	if is_instance_valid(player):
-		# Canvas coordinates work even though the eyes are under HUD and
-		# the player is under the gameplay World node.
 		var player_canvas_position := (
 			player.get_global_transform_with_canvas().origin
 		)
-
 		var eye_canvas_position := (
 			look_origin.get_global_transform_with_canvas().origin
 		)
-
 		var direction_to_player := (
 			player_canvas_position - eye_canvas_position
 		)
@@ -196,16 +249,20 @@ func _update_pupil_position(
 		else:
 			direction_to_player = Vector2.ZERO
 
-		# Restrict pupil travel as the eyelids close.
-		var eye_openness := 1.0 - sleep_ratio
+		var movement_multiplier := 1.0
 
-		var pupil_offset := Vector2(
+		match current_eye_state:
+			EyeState.OPEN:
+				movement_multiplier = 1.0
+			EyeState.HALF_CLOSED:
+				movement_multiplier = half_closed_movement_multiplier
+			EyeState.CLOSED:
+				movement_multiplier = closed_movement_multiplier
+
+		target_position += Vector2(
 			direction_to_player.x * maximum_pupil_x,
 			direction_to_player.y * maximum_pupil_y
-		)
-
-		pupil_offset *= eye_openness
-		target_position += pupil_offset
+		) * movement_multiplier
 
 	var follow_weight := 1.0 - exp(
 		-pupil_follow_speed * delta

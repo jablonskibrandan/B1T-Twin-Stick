@@ -17,6 +17,8 @@ signal enemy_destroyed(
 	wake_amount: float
 )
 
+signal enemy_shot_fired
+
 signal upgrade_shop_occurs(
 	completed_wave_number: int
 )
@@ -517,6 +519,16 @@ func _spawn_enemy(
 
 	enemy.died.connect(_on_enemy_died)
 
+	if enemy is SpreadShooterEnemy:
+		var spread_enemy := enemy as SpreadShooterEnemy
+
+		if not spread_enemy.shot_fired.is_connected(
+			_on_enemy_shot_fired
+		):
+			spread_enemy.shot_fired.connect(
+				_on_enemy_shot_fired
+			)
+
 	enemies_alive += 1
 
 
@@ -598,6 +610,10 @@ func _random_edge_position() -> Vector2:
 					arena_rect.end.y
 				)
 			)
+
+
+func _on_enemy_shot_fired() -> void:
+	enemy_shot_fired.emit()
 
 
 func _on_enemy_died(

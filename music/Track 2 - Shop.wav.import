@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://lfn3huo1ynxk"
+path="res://.godot/imported/Track 2 - Shop.wav-35747ee67a9fedcab14c6b9aa7f51e05.sample"
+
+[deps]
+
+source_file="res://music/Track 2 - Shop.wav"
+dest_files=["res://.godot/imported/Track 2 - Shop.wav-35747ee67a9fedcab14c6b9aa7f51e05.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

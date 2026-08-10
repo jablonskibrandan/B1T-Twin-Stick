@@ -21,6 +21,18 @@ signal died(
 @export var wake_amount: float = 6.0
 
 
+@export_category("Facing")
+
+## Whether this enemy rotates so its artwork points toward the player.
+@export var face_target: bool = true
+
+## The enemy sprite is authored pointing upward. Godot's Vector2.angle()
+## treats right as zero degrees, so +90 degrees aligns the sprite's tip
+## with the target direction.
+@export_range(-180.0, 180.0, 1.0)
+var facing_rotation_offset_degrees: float = 90.0
+
+
 @export_category("Enemy Separation")
 
 ## Enemies closer than this distance push away from each other.
@@ -99,8 +111,7 @@ func _physics_process(delta: float) -> void:
 		+ knockback_velocity
 	) * delta
 
-	if direction_to_player.length_squared() > 0.001:
-		rotation = direction_to_player.angle()
+	_update_facing(direction_to_player)
 
 	if (
 		to_player.length() <= attack_distance
@@ -108,6 +119,20 @@ func _physics_process(delta: float) -> void:
 	):
 		attack_remaining = attack_cooldown
 		target.take_damage(touch_damage)
+
+
+func _update_facing(direction_to_player: Vector2) -> void:
+	if not face_target:
+		rotation = 0.0
+		return
+
+	if direction_to_player.length_squared() <= 0.001:
+		return
+
+	rotation = (
+		direction_to_player.angle()
+		+ deg_to_rad(facing_rotation_offset_degrees)
+	)
 
 
 func get_separation_velocity() -> Vector2:

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="UpgradeDefinition" format=3 uid="uid://de2my3srk3efj"]
+
+[ext_resource type="Script" uid="uid://dpr2qfnjtvv40" path="res://scripts/upgrade_effect.gd" id="1_7on2l"]
+[ext_resource type="Script" uid="uid://daw64srhp0umu" path="res://scripts/upgrade_definition.gd" id="2_r3x5k"]
+
+[sub_resource type="Resource" id="Resource_fv21b"]
+script = ExtResource("1_7on2l")
+property_name = &"move_speed"
+operation = 1
+value = 1.25
+metadata/_custom_type_script = "uid://dpr2qfnjtvv40"
+
+[sub_resource type="Resource" id="Resource_tel4y"]
+script = ExtResource("1_7on2l")
+target = 1
+property_name = &"passive_sleep_per_second"
+operation = 1
+value = 1.2
+metadata/_custom_type_script = "uid://dpr2qfnjtvv40"
+
+[resource]
+script = ExtResource("2_r3x5k")
+upgrade_id = &"caffeine_rush"
+title = "Caffeine Rush"
+benefit_text = "Move 25% faster"
+downside_text = "Passive sleep amount raises 20% faster"
+maximum_stacks = 2
+effects = Array[ExtResource("1_7on2l")]([SubResource("Resource_fv21b"), SubResource("Resource_tel4y")])
+metadata/_custom_type_script = "uid://daw64srhp0umu"

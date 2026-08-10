@@ -1,14 +1,20 @@
 [gd_scene format=3 uid="uid://mg6dgn0v1msf"]
 
 [ext_resource type="Script" uid="uid://djg2vig3xt5fc" path="res://scripts/kid_display.gd" id="1_kid"]
-[ext_resource type="FontFile" uid="uid://bgdmrsfotl0ag" path="res://fonts/PressStart2P.ttf" id="2_7h34b"]
-[ext_resource type="Texture2D" uid="uid://como8k3nhu2s7" path="res://art/animations/eyes_looking_up/Eyes Looking Upward - Pupils1.png" id="2_gwv55"]
-[ext_resource type="Script" uid="uid://4jocncxdj21f" path="res://scripts/sleepy_eyes.gd" id="2_mlj7j"]
-[ext_resource type="Texture2D" uid="uid://dp0ulipyodp0i" path="res://art/animations/eyes_looking_up_no_pupils/Eyes Looking Upward - No Pupils1.png" id="3_gijdv"]
-[ext_resource type="Texture2D" uid="uid://b1vso3fo8lqeb" path="res://art/animations/eyes_looking_up_no_pupils/Eyes Looking Upward - No Pupils2.png" id="4_7h34b"]
-[ext_resource type="Texture2D" uid="uid://bagqxny3g4k15" path="res://art/animations/eyes_looking_up_no_pupils/Eyes Looking Upward - No Pupils3.png" id="5_r1ksg"]
+[ext_resource type="FontFile" uid="uid://bgdmrsfotl0ag" path="res://fonts/PressStart2P.ttf" id="2_font"]
+[ext_resource type="Texture2D" uid="uid://como8k3nhu2s7" path="res://art/animations/eyes_looking_up/Eyes Looking Upward - Pupils1.png" id="3_pupils"]
+[ext_resource type="Script" uid="uid://4jocncxdj21f" path="res://scripts/sleepy_eyes.gd" id="4_eyes_script"]
+[ext_resource type="Texture2D" uid="uid://dp0ulipyodp0i" path="res://art/animations/eyes_looking_up_no_pupils/Eyes Looking Upward - No Pupils1.png" id="5_open"]
+[ext_resource type="Texture2D" uid="uid://b1vso3fo8lqeb" path="res://art/animations/eyes_looking_up_no_pupils/Eyes Looking Upward - No Pupils2.png" id="6_half"]
+[ext_resource type="Texture2D" uid="uid://bagqxny3g4k15" path="res://art/animations/eyes_looking_up_no_pupils/Eyes Looking Upward - No Pupils3.png" id="7_closed"]
+[ext_resource type="Texture2D" uid="uid://d3p7avp524ojm" path="res://art/masks/open_mask.png" id="8_open_mask"]
+[ext_resource type="Texture2D" uid="uid://rjmb0026xv06" path="res://art/masks/half_closed_mask.png" id="9_half_mask"]
+[ext_resource type="Texture2D" uid="uid://htofdy6gctgg" path="res://art/masks/closed_mask.png" id="10_closed_mask"]
 
-[node name="KidDisplay" type="Control" unique_id=1291443469]
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_eye_flash"]
+blend_mode = 1
+
+[node name="KidDisplay" type="Control" unique_id=159450622]
 layout_mode = 3
 anchors_preset = 10
 anchor_right = 1.0
@@ -17,7 +23,7 @@ grow_horizontal = 2
 mouse_filter = 2
 script = ExtResource("1_kid")
 
-[node name="Backdrop" type="ColorRect" parent="." unique_id=207239124]
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1949330722]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,7 +33,14 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Floor" type="ColorRect" parent="." unique_id=917593394]
+[node name="TopShade" type="ColorRect" parent="." unique_id=1363346626]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 205.0
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Floor" type="ColorRect" parent="." unique_id=1488924504]
 layout_mode = 0
 offset_top = 205.0
 offset_right = 1280.0
@@ -35,106 +48,73 @@ offset_bottom = 260.0
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Pillow" type="Polygon2D" parent="." unique_id=1935086420]
-visible = false
-color = Color(0.741176, 0.745098, 0.933333, 1)
-polygon = PackedVector2Array(120, 150, 274, 150, 290, 190, 105, 190)
-
-[node name="LightBeam" type="Polygon2D" parent="." unique_id=777289955]
+[node name="LightBeam" type="Polygon2D" parent="." unique_id=1992062731]
 modulate = Color(1, 1, 1, 0)
-color = Color(1, 1, 1, 0.41960785)
-polygon = PackedVector2Array(900, 74, 900, 188, 305, 160, 305, 92)
+color = Color(0.9, 0.95, 1, 0.42)
+polygon = PackedVector2Array(620, 108, 660, 108, 700, 120, 790, 150, 930, 205, 1045, 260, 235, 260, 350, 205, 490, 150, 580, 120)
 
-[node name="Kid" type="Node2D" parent="." unique_id=1045801497]
-visible = false
-position = Vector2(250, 118)
-
-[node name="Body" type="Polygon2D" parent="Kid" unique_id=1733127182]
-color = Color(0.27451, 0.65098, 0.913725, 1)
-polygon = PackedVector2Array(-72, 35, 82, 35, 115, 92, -105, 92)
-
-[node name="Head" type="Node2D" parent="Kid" unique_id=1693510842]
-
-[node name="Face" type="Polygon2D" parent="Kid/Head" unique_id=111448005]
-color = Color(0.960784, 0.721569, 0.545098, 1)
-polygon = PackedVector2Array(48, 0, 44, -19, 34, -34, 19, -44, 0, -48, -19, -44, -34, -34, -44, -19, -48, 0, -44, 19, -34, 34, -19, 44, 0, 48, 19, 44, 34, 34, 44, 19)
-
-[node name="Hair" type="Polygon2D" parent="Kid/Head" unique_id=1615758495]
-color = Color(0.145098, 0.0705882, 0.054902, 1)
-polygon = PackedVector2Array(-43, -12, -36, -39, -12, -52, 18, -49, 42, -29, 47, -9, 27, -23, 5, -16, -17, -26)
-
-[node name="LeftEye" type="Polygon2D" parent="Kid/Head" unique_id=1859416486]
-position = Vector2(-17, 2)
-color = Color(0.0705882, 0.0470588, 0.0941176, 1)
-polygon = PackedVector2Array(-8, -5, 8, -5, 8, 5, -8, 5)
-
-[node name="RightEye" type="Polygon2D" parent="Kid/Head" unique_id=449424457]
-position = Vector2(17, 2)
-color = Color(0.0705882, 0.0470588, 0.0941176, 1)
-polygon = PackedVector2Array(-8, -5, 8, -5, 8, 5, -8, 5)
-
-[node name="GameScreen" type="ColorRect" parent="." unique_id=522091968]
-layout_mode = 0
-offset_left = 900.0
-offset_top = 42.0
-offset_right = 1190.0
-offset_bottom = 204.0
-mouse_filter = 2
-color = Color(0.0823529, 0.0941176, 0.2, 1)
-
-[node name="InnerScreen" type="ColorRect" parent="GameScreen" unique_id=1479839407]
-layout_mode = 0
-offset_left = 10.0
-offset_top = 10.0
-offset_right = 280.0
-offset_bottom = 152.0
-mouse_filter = 2
-
-[node name="ScreenFlash" type="ColorRect" parent="GameScreen" unique_id=767501687]
+[node name="InnerLightBeam" type="Polygon2D" parent="." unique_id=417973769]
 modulate = Color(1, 1, 1, 0)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
+color = Color(1, 1, 1, 0.55)
+polygon = PackedVector2Array(628, 112, 652, 112, 690, 124, 760, 148, 860, 190, 955, 260, 325, 260, 420, 190, 520, 148, 590, 124)
 
-[node name="StateLabel" type="Label" parent="." unique_id=527151083]
+[node name="StateLabel" type="Label" parent="." unique_id=1029953527]
+visible = false
 layout_mode = 0
-offset_left = 592.0
-offset_top = 64.0
-offset_right = 858.0
-offset_bottom = 113.0
+offset_left = 492.0
+offset_top = 68.0
+offset_right = 788.0
+offset_bottom = 118.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("2_7h34b")
+theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 28
 text = "AWAKE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Eyes" type="Node2D" parent="." unique_id=3139903 node_paths=PackedStringArray("pupils", "eyelids_current", "eyelids_next", "look_origin")]
-script = ExtResource("2_mlj7j")
-pupils = NodePath("Pupils")
+[node name="Eyes" type="Node2D" parent="." unique_id=603126187 node_paths=PackedStringArray("pupil_mask", "pupils", "eyelids_current", "eyelids_next", "look_origin", "eye_flash")]
+position = Vector2(640, 108)
+scale = Vector2(2.4, 2.4)
+script = ExtResource("4_eyes_script")
+pupil_mask = NodePath("PupilMask")
+pupils = NodePath("PupilMask/Pupils")
 eyelids_current = NodePath("EyelidsCurrent")
 eyelids_next = NodePath("EyelidsNext")
 look_origin = NodePath("LookOrigin")
-open_eyes_texture = ExtResource("3_gijdv")
-half_closed_eyes_texture = ExtResource("4_7h34b")
-closed_eyes_texture = ExtResource("5_r1ksg")
+eye_flash = NodePath("EyeFlash")
+open_eyes_texture = ExtResource("5_open")
+half_closed_eyes_texture = ExtResource("6_half")
+closed_eyes_texture = ExtResource("7_closed")
+open_mask_texture = ExtResource("8_open_mask")
+half_closed_mask_texture = ExtResource("9_half_mask")
+closed_mask_texture = ExtResource("10_closed_mask")
 
-[node name="LookOrigin" type="Marker2D" parent="Eyes" unique_id=1315404648]
-position = Vector2(250, 115)
+[node name="LookOrigin" type="Marker2D" parent="Eyes" unique_id=1798141356]
 
-[node name="Pupils" type="Sprite2D" parent="Eyes" unique_id=107016704]
-position = Vector2(251, 118)
-texture = ExtResource("2_gwv55")
+[node name="PupilMask" type="Sprite2D" parent="Eyes" unique_id=594127740]
+clip_children = 1
+texture = ExtResource("8_open_mask")
 
-[node name="EyelidsCurrent" type="Sprite2D" parent="Eyes" unique_id=1893241193]
+[node name="Pupils" type="Sprite2D" parent="Eyes/PupilMask" unique_id=1173310719]
+texture = ExtResource("3_pupils")
+
+[node name="EyelidsCurrent" type="Sprite2D" parent="Eyes" unique_id=111245996]
 z_index = 1
-position = Vector2(250, 118)
-texture = ExtResource("3_gijdv")
+texture = ExtResource("5_open")
 
-[node name="EyelidsNext" type="Sprite2D" parent="Eyes" unique_id=508965691]
+[node name="EyelidsNext" type="Sprite2D" parent="Eyes" unique_id=80702388]
 z_index = 2
-position = Vector2(1, 0)
+
+[node name="EyeFlash" type="Node2D" parent="Eyes" unique_id=17132698]
+modulate = Color(1, 1, 1, 0)
+z_index = 3
+
+[node name="Left" type="Polygon2D" parent="Eyes/EyeFlash" unique_id=89013299]
+material = SubResource("CanvasItemMaterial_eye_flash")
+color = Color(1, 1, 1, 0.9)
+polygon = PackedVector2Array(-50, -1, -47, -8, -40, -12, -33, -10, -28, -4, -28, 3, -33, 9, -40, 11, -47, 7, -50, 1)
+
+[node name="Right" type="Polygon2D" parent="Eyes/EyeFlash" unique_id=326602259]
+material = SubResource("CanvasItemMaterial_eye_flash")
+color = Color(1, 1, 1, 0.9)
+polygon = PackedVector2Array(25, -1, 28, -8, 35, -12, 42, -10, 47, -4, 47, 3, 42, 9, 35, 11, 28, 7, 25, 1)

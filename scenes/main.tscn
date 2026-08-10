@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://01fy8a4efeye" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="Script" uid="uid://8326vjwitdp3" path="res://scripts/arena_background.gd" id="2_arena"]
-[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" uid="uid://ddfn2xjsuycis" path="res://scenes/player.tscn" id="3_player"]
 [ext_resource type="Script" uid="uid://dx3lcosiffhcx" path="res://scripts/wave_manager.gd" id="4_wave"]
 [ext_resource type="PackedScene" uid="uid://4bs4xv6hdxpb" path="res://scenes/enemy.tscn" id="5_enemy"]
 [ext_resource type="PackedScene" uid="uid://db3pmabsrg017" path="res://scenes/explosion.tscn" id="6_explosion"]
@@ -19,12 +19,44 @@
 [ext_resource type="Resource" uid="uid://dtu0uxq7s0sif" path="res://upgrades/glass_cannon.tres" id="14_muem4"]
 [ext_resource type="Resource" uid="uid://ddaj5mhgwecjv" path="res://upgrades/quick_charge.tres" id="15_dp3eg"]
 [ext_resource type="Script" uid="uid://bgve4eff5mhw4" path="res://scripts/scene_cursor.gd" id="18_0ld40"]
+[ext_resource type="Resource" uid="uid://de2my3srk3efj" path="res://ui/caffeine_rush.tres" id="19_fv21b"]
 [ext_resource type="Texture2D" uid="uid://ykv4vyef8apm" path="res://art/UI/Icon Highlight Crosshair.png" id="19_gqmmt"]
+[ext_resource type="Texture2D" uid="uid://lhyh1g8dwthe" path="res://art/UI/Panel.png" id="19_vxglm"]
+[ext_resource type="Script" uid="uid://cpgkxeuvjbsps" path="res://scripts/pause_menu.gd" id="19_yc10j"]
+[ext_resource type="StyleBox" uid="uid://q0wjmj0vpnwn" path="res://ui/normal_style_box.tres" id="20_2f3dj"]
+[ext_resource type="Resource" uid="uid://eghe0h53dh3u" path="res://ui/metal_slugs.tres" id="20_tel4y"]
+[ext_resource type="Resource" uid="uid://c4xf7qydtxfxp" path="res://ui/rem_cannon.tres" id="21_tel4y"]
+[ext_resource type="StyleBox" uid="uid://c51m57lyphres" path="res://ui/pressed_style_box.tres" id="21_yq6so"]
+[ext_resource type="StyleBox" uid="uid://phw5fn53kbcm" path="res://ui/hover_style_box.tres" id="22_fv21b"]
+[ext_resource type="Resource" uid="uid://biffttkorarnb" path="res://ui/pillow_armor.tres" id="22_qkpxi"]
+[ext_resource type="StyleBox" uid="uid://cklttjwih7qav" path="res://ui/disabled_style_box.tres" id="23_tel4y"]
+[ext_resource type="StyleBox" uid="uid://dcvoeo6g3n17n" path="res://ui/focus_style_box.tres" id="24_qkpxi"]
+[ext_resource type="Script" uid="uid://bbql7vq1cxo7i" path="res://scripts/sound_manager.gd" id="32_fuf3a"]
+[ext_resource type="AudioStream" uid="uid://c5uq6wqrlvpt4" path="res://sfx/player_shoot.wav" id="33_pibwh"]
+[ext_resource type="AudioStream" uid="uid://dt0jgr5uwsj0w" path="res://sfx/player_hit.wav" id="34_c6pm6"]
+[ext_resource type="AudioStream" uid="uid://d12lhuu2v1upu" path="res://sfx/enemy_die.wav" id="35_5he1u"]
+[ext_resource type="AudioStream" uid="uid://dcef04vu66jfn" path="res://sfx/enemy_shoot.wav" id="36_5poiv"]
+[ext_resource type="AudioStream" uid="uid://dfsogklbjgj31" path="res://sfx/select.wav" id="37_2cjbq"]
+[ext_resource type="Script" uid="uid://c4eg6kw8anupc" path="res://scenes/music_manager.gd" id="38_pibwh"]
+[ext_resource type="AudioStream" uid="uid://f5fkultonv82" path="res://music/Track 1A - Battle 100.wav" id="39_chjal"]
+[ext_resource type="AudioStream" uid="uid://dnmrpfgr5snym" path="res://music/Track 1B - Battle 60.wav" id="40_cjqg0"]
+[ext_resource type="AudioStream" uid="uid://nm7e1k4nqwbn" path="res://music/Track 1C - Battle 30.wav" id="41_vchkt"]
+[ext_resource type="AudioStream" uid="uid://lfn3huo1ynxk" path="res://music/Track 2 - Shop.wav" id="42_txyw0"]
+[ext_resource type="AudioStream" uid="uid://dgl6eomxupf04" path="res://music/Track 3 - Game Over.wav" id="43_vc5cj"]
 
-[sub_resource type="Resource" id="Resource_vxglm"]
+[sub_resource type="Resource" id="Resource_yq6so"]
 script = ExtResource("11_eb6dy")
-upgrades = Array[ExtResource("12_trceg")]([ExtResource("13_muem4"), ExtResource("14_dp3eg"), ExtResource("13_jbj1t"), ExtResource("14_muem4"), ExtResource("15_dp3eg")])
+upgrades = Array[ExtResource("12_trceg")]([ExtResource("13_muem4"), ExtResource("14_dp3eg"), ExtResource("13_jbj1t"), ExtResource("14_muem4"), ExtResource("15_dp3eg"), ExtResource("19_fv21b"), ExtResource("20_tel4y"), ExtResource("21_tel4y"), ExtResource("22_qkpxi")])
 metadata/_custom_type_script = "uid://df8e34kde83b1"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ef8tv"]
+texture = ExtResource("19_vxglm")
+texture_margin_left = 7.0
+texture_margin_top = 7.0
+texture_margin_right = 7.0
+texture_margin_bottom = 7.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
 [node name="Main" type="Node2D" unique_id=2052922806]
 script = ExtResource("1_main")
@@ -34,6 +66,7 @@ explosion_scene = ExtResource("6_explosion")
 script = ExtResource("2_arena")
 
 [node name="World" type="Node2D" parent="." unique_id=1453243041]
+process_mode = 1
 
 [node name="Projectiles" type="Node2D" parent="World" unique_id=262259580]
 
@@ -45,15 +78,17 @@ script = ExtResource("2_arena")
 position = Vector2(640, 500)
 
 [node name="WaveManager" type="Node" parent="." unique_id=1690005285]
+process_mode = 1
 script = ExtResource("4_wave")
 melee_enemy_scene = ExtResource("5_enemy")
 tank_enemy_scene = ExtResource("7_choun")
 ranged_enemy_scene = ExtResource("8_choun")
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1249321594]
+process_mode = 1
 
 [node name="KidDisplay" parent="HUD" unique_id=1349560918 instance=ExtResource("7_kid")]
-passive_sleep_per_second = 2.0
+passive_sleep_per_second = 1.5
 
 [node name="GameplayFlash" type="ColorRect" parent="HUD" unique_id=258797858]
 modulate = Color(1, 1, 1, 0)
@@ -85,6 +120,7 @@ text = "WAVE 00"
 horizontal_alignment = 2
 
 [node name="HealthLabel" type="Label" parent="HUD" unique_id=1322571169]
+visible = false
 offset_left = 42.0
 offset_top = 656.0
 offset_right = 210.0
@@ -95,10 +131,10 @@ theme_override_font_sizes/font_size = 20
 text = "HP 5/5"
 
 [node name="SleepLabel" type="Label" parent="HUD" unique_id=802938423]
-offset_left = 1030.0
-offset_top = 656.0
-offset_right = 1238.0
-offset_bottom = 690.0
+offset_left = 544.0
+offset_top = 295.0
+offset_right = 752.0
+offset_bottom = 329.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("10_gqmmt")
 theme_override_font_sizes/font_size = 20
@@ -135,17 +171,120 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(1, 0.862745, 0.419608, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("10_gqmmt")
 theme_override_font_sizes/font_size = 27
 text = "GAME OVER"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="UpgradeShop" parent="HUD" unique_id=730692879 instance=ExtResource("8_tipki")]
-upgrade_pool = SubResource("Resource_vxglm")
+upgrade_pool = SubResource("Resource_yq6so")
 
-[node name="Node" type="Node" parent="." unique_id=1414856909]
+[node name="Background" parent="HUD/UpgradeShop" index="0" unique_id=2075756535]
+color = Color(0, 0, 0, 0.81960785)
+
+[node name="Panel" parent="HUD/UpgradeShop" index="1" unique_id=211072248]
+texture_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxTexture_ef8tv")
+
+[node name="Title" parent="HUD/UpgradeShop/Panel/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(730692879, 2102430233) index="0" unique_id=1421221697]
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("10_gqmmt")
+
+[node name="Subtitle" parent="HUD/UpgradeShop/Panel/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(730692879, 2102430233) index="1" unique_id=1241468657]
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_fonts/font = ExtResource("10_gqmmt")
+
+[node name="FireRateButton" parent="HUD/UpgradeShop/Panel/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(730692879, 2102430233) index="3" unique_id=1119504653]
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("10_gqmmt")
+theme_override_styles/normal = ExtResource("20_2f3dj")
+theme_override_styles/pressed = ExtResource("21_yq6so")
+theme_override_styles/hover = ExtResource("22_fv21b")
+theme_override_styles/disabled = ExtResource("23_tel4y")
+theme_override_styles/focus = ExtResource("24_qkpxi")
+
+[node name="MoveSpeedButton" parent="HUD/UpgradeShop/Panel/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(730692879, 2102430233) index="4" unique_id=400456999]
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("10_gqmmt")
+theme_override_styles/normal = ExtResource("20_2f3dj")
+theme_override_styles/pressed = ExtResource("21_yq6so")
+theme_override_styles/hover = ExtResource("22_fv21b")
+theme_override_styles/disabled = ExtResource("23_tel4y")
+theme_override_styles/focus = ExtResource("24_qkpxi")
+
+[node name="ChargeButton" parent="HUD/UpgradeShop/Panel/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(730692879, 2102430233) index="5" unique_id=1449085159]
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("10_gqmmt")
+theme_override_styles/normal = ExtResource("20_2f3dj")
+theme_override_styles/pressed = ExtResource("21_yq6so")
+theme_override_styles/hover = ExtResource("22_fv21b")
+theme_override_styles/disabled = ExtResource("23_tel4y")
+theme_override_styles/focus = ExtResource("24_qkpxi")
+
+[node name="PauseMenu" type="Control" parent="HUD" unique_id=1010512023 node_paths=PackedStringArray("paused_label")]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("19_yc10j")
+paused_label = NodePath("PausedLabel")
+
+[node name="DimBackground" type="ColorRect" parent="HUD/PauseMenu" unique_id=332727420]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.30980393)
+
+[node name="PausedLabel" type="Label" parent="HUD/PauseMenu" unique_id=374255343]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("10_gqmmt")
+theme_override_font_sizes/font_size = 42
+text = "PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cursor" type="Node" parent="." unique_id=1414856909]
 script = ExtResource("18_0ld40")
 cursor_texture = ExtResource("19_gqmmt")
+
+[node name="SoundManager" type="Node" parent="." unique_id=7959632]
+script = ExtResource("32_fuf3a")
+normal_shot_sound = ExtResource("33_pibwh")
+charged_shot_sound = ExtResource("33_pibwh")
+player_hit_sound = ExtResource("34_c6pm6")
+enemy_death_sound = ExtResource("35_5he1u")
+enemy_shoot_sound = ExtResource("36_5poiv")
+upgrade_selected_sound = ExtResource("37_2cjbq")
+
+[node name="SFXPlayer" type="AudioStreamPlayer" parent="SoundManager" unique_id=680473685]
+
+[node name="MusicManager" type="Node" parent="." unique_id=1796946536]
+script = ExtResource("38_pibwh")
+awake_music = ExtResource("39_chjal")
+drowsy_music = ExtResource("40_cjqg0")
+very_sleepy_music = ExtResource("41_vchkt")
+shop_music = ExtResource("42_txyw0")
+game_over_music = ExtResource("43_vc5cj")
+crossfade_duration = 0.1
+
+[node name="MusicPlayerA" type="AudioStreamPlayer" parent="MusicManager" unique_id=1924251780]
+
+[node name="MusicPlayerB" type="AudioStreamPlayer" parent="MusicManager" unique_id=2015589452]
 
 [editable path="HUD/UpgradeShop"]

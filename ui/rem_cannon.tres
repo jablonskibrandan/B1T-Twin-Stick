@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="UpgradeDefinition" format=3 uid="uid://c4xf7qydtxfxp"]
+
+[ext_resource type="Script" uid="uid://dpr2qfnjtvv40" path="res://scripts/upgrade_effect.gd" id="1_h6kc6"]
+[ext_resource type="Script" uid="uid://daw64srhp0umu" path="res://scripts/upgrade_definition.gd" id="2_j36um"]
+
+[sub_resource type="Resource" id="Resource_osb0s"]
+script = ExtResource("1_h6kc6")
+property_name = &"maximum_charge_damage_multiplier"
+operation = 1
+value = 1.5
+metadata/_custom_type_script = "uid://dpr2qfnjtvv40"
+
+[sub_resource type="Resource" id="Resource_5q0nq"]
+script = ExtResource("1_h6kc6")
+target = 1
+property_name = &"maximum_charged_shot_sleep"
+operation = 1
+value = 1.6
+metadata/_custom_type_script = "uid://dpr2qfnjtvv40"
+
+[resource]
+script = ExtResource("2_j36um")
+upgrade_id = &"rem_cannon"
+title = "REM Cannon"
+benefit_text = "Full charge shots deal 50% more damage"
+downside_text = "Full charge shots cause 60% more sleep"
+maximum_stacks = 2
+effects = Array[ExtResource("1_h6kc6")]([SubResource("Resource_osb0s"), SubResource("Resource_5q0nq")])
+metadata/_custom_type_script = "uid://daw64srhp0umu"

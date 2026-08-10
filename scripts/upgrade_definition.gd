@@ -32,7 +32,7 @@ var maximum_stacks: int = 1
 
 
 func get_button_text() -> String:
-	return "%s\n+ %s\n- %s" % [
+	return "%s\n\n+ %s\n\n- %s" % [
 		title,
 		benefit_text,
 		downside_text

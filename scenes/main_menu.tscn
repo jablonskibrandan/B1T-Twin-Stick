@@ -1,21 +1,59 @@
 [gd_scene format=3 uid="uid://ckoynux4h2wsw"]
 
-[ext_resource type="Script" uid="uid://cyd0p61p15i8v" path="res://scripts/main_menu.gd" id="1_ekxnf"]
-[ext_resource type="FontFile" uid="uid://bgdmrsfotl0ag" path="res://fonts/PressStart2P.ttf" id="2_bqqt6"]
+[ext_resource type="Script" uid="uid://cyd0p61p15i8v" path="res://scripts/main_menu.gd" id="1_main"]
+[ext_resource type="FontFile" uid="uid://bgdmrsfotl0ag" path="res://fonts/PressStart2P.ttf" id="2_font"]
+[ext_resource type="Texture2D" uid="uid://ci7raxvi6fopx" path="res://art/UI/Button Large.png" id="3_normal"]
+[ext_resource type="Texture2D" uid="uid://dbb51uyaspyc5" path="res://art/UI/Button Large - Pressed.png" id="4_pressed"]
+[ext_resource type="AudioStream" uid="uid://nm7e1k4nqwbn" path="res://music/Track 1C - Battle 30.wav" id="5_8ln24"]
 
-[node name="MainMenu" type="Control" unique_id=306251427 node_paths=PackedStringArray("start_button", "quit_button")]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_normal_1"]
+content_margin_top = 4.0
+content_margin_bottom = 20.0
+texture = ExtResource("3_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pressed_1"]
+content_margin_top = 4.0
+content_margin_bottom = 20.0
+texture = ExtResource("4_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hover_1"]
+content_margin_top = 4.0
+content_margin_bottom = 15.0
+texture = ExtResource("3_normal")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_focus"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_normal_2"]
+content_margin_top = 4.0
+content_margin_bottom = 20.0
+texture = ExtResource("3_normal")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pressed_2"]
+content_margin_top = 4.0
+content_margin_bottom = 20.0
+texture = ExtResource("4_pressed")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hover_2"]
+content_margin_top = 4.0
+content_margin_bottom = 15.0
+texture = ExtResource("3_normal")
+
+[node name="MainMenu" type="Control" unique_id=1007356474 node_paths=PackedStringArray("start_button", "quit_button", "warning_overlay", "warning_label", "fade_overlay")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_ekxnf")
+script = ExtResource("1_main")
 game_scene_path = "uid://d3tn2jye6vcps"
 start_button = NodePath("TextureRect/ButtonContainer/VBoxContainer/StartButton")
 quit_button = NodePath("TextureRect/ButtonContainer/VBoxContainer/QuitButton")
+warning_overlay = NodePath("WarningOverlay")
+warning_label = NodePath("WarningOverlay/WarningLabel")
+fade_overlay = NodePath("FadeOverlay")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1767888538]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2009237436]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,7 +61,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ButtonContainer" type="CenterContainer" parent="TextureRect" unique_id=517990284]
+[node name="Background" type="ColorRect" parent="TextureRect" unique_id=1844964668]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ButtonContainer" type="CenterContainer" parent="TextureRect" unique_id=589881563]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,28 +78,96 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TextureRect/ButtonContainer" unique_id=816642649]
+[node name="VBoxContainer" type="VBoxContainer" parent="TextureRect/ButtonContainer" unique_id=722667133]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="StartButton" type="Button" parent="TextureRect/ButtonContainer/VBoxContainer" unique_id=1447137002]
+[node name="StartButton" type="Button" parent="TextureRect/ButtonContainer/VBoxContainer" unique_id=1284817554]
+custom_minimum_size = Vector2(220, 84)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_bqqt6")
-theme_override_font_sizes/font_size = 40
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/normal = SubResource("StyleBoxTexture_normal_1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed_1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hover_1")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "PLAY"
 
-[node name="QuitButton" type="Button" parent="TextureRect/ButtonContainer/VBoxContainer" unique_id=153888763]
+[node name="QuitButton" type="Button" parent="TextureRect/ButtonContainer/VBoxContainer" unique_id=64806923]
+custom_minimum_size = Vector2(220, 84)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("2_bqqt6")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = SubResource("StyleBoxTexture_normal_2")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_pressed_2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_hover_2")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_focus")
 text = "QUIT"
 
-[node name="TitleLabel" type="Label" parent="." unique_id=1378828104]
+[node name="TitleLabel" type="Label" parent="." unique_id=2133644095]
 layout_mode = 0
 offset_left = 61.0
 offset_top = 65.0
 offset_right = 1213.0
 offset_bottom = 137.0
-theme_override_fonts/font = ExtResource("2_bqqt6")
+theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 72
 text = "Gotta Stay Awake"
+horizontal_alignment = 1
+
+[node name="FadeOverlay" type="ColorRect" parent="." unique_id=1086515824]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="WarningOverlay" type="ColorRect" parent="." unique_id=1627922462]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="WarningLabel" type="Label" parent="WarningOverlay" unique_id=1265723931]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -470.0
+offset_top = -155.0
+offset_right = 470.0
+offset_bottom = 155.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_font")
+theme_override_font_sizes/font_size = 23
+text = "WARNING
+
+This game contains flashing lights
+and rapidly changing visual effects.
+
+Please use caution if you are
+sensitive to flashing imagery."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1452498582]
+stream = ExtResource("5_8ln24")
+autoplay = true

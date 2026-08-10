@@ -1,4 +1,3 @@
-## May need to be changed a bit in the future
 class_name KidDisplay
 extends Control
 
@@ -13,26 +12,21 @@ signal fell_asleep
 
 @export_category("Charged Shot Sleep Cost")
 
-## Sleep added even when releasing with almost no charge.
 @export_range(0.0, 100.0, 0.5)
 var minimum_charged_shot_sleep: float = 3.0
 
-## Sleep added when releasing at full charge.
 @export_range(0.0, 100.0, 0.5)
 var maximum_charged_shot_sleep: float = 11.0
 
 
 @export_category("Sleep Loop")
 
-## Initial sleep gained each second.
 @export_range(0.0, 20.0, 0.1)
 var passive_sleep_per_second: float = 2.5
 
-## How much the passive rate increases every second.
 @export_range(0.0, 2.0, 0.01)
 var sleep_rate_acceleration: float = 0.08
 
-## Prevents the passive rate from increasing forever.
 @export_range(0.0, 50.0, 0.1)
 var maximum_passive_sleep_rate: float = 6.0
 
@@ -41,12 +35,12 @@ var maximum_passive_sleep_rate: float = 6.0
 
 
 @onready var sleepy_eyes: SleepyEyes = $Eyes
-@onready var screen_flash: ColorRect = $GameScreen/ScreenFlash
 @onready var light_beam: Polygon2D = $LightBeam
+@onready var inner_light_beam: Polygon2D = $InnerLightBeam
 @onready var state_label: Label = $StateLabel
 
 
-var sleepiness: float = 12.0
+var sleepiness: float = 0.0
 var sleeping: bool = false
 var current_passive_sleep_rate: float = 0.0
 var passive_sleep_enabled: bool = false
@@ -54,6 +48,8 @@ var passive_sleep_enabled: bool = false
 
 func _ready() -> void:
 	current_passive_sleep_rate = passive_sleep_per_second
+	sleepiness = 0.0
+	sleeping = false
 	_update_visuals()
 
 	sleepiness_changed.emit(
@@ -105,15 +101,10 @@ func add_sleepiness(amount: float) -> void:
 
 func on_player_hit(sleep_damage: int) -> void:
 	var damage_multiplier := maxi(1, sleep_damage)
-
 	add_sleepiness(
 		sleep_per_player_hit
 		* float(damage_multiplier)
 	)
-
-	var tween := create_tween()
-	tween.tween_property($Kid, "position:x", 234.0, 0.04)
-	tween.tween_property($Kid, "position:x", 250.0, 0.08)
 
 
 func apply_explosion_flash(wake_amount: float) -> void:
@@ -131,22 +122,27 @@ func apply_explosion_flash(wake_amount: float) -> void:
 		maximum_sleepiness
 	)
 
-	screen_flash.modulate.a = 0.95
-	light_beam.modulate.a = 0.58
+	# A conical burst rises out of the gameplay area and funnels into
+	# the centered eyes, while the eyes themselves flash.
+	light_beam.modulate.a = 0.55
+	inner_light_beam.modulate.a = 0.88
+
+	if sleepy_eyes != null:
+		sleepy_eyes.flash_wake_light()
 
 	var tween := create_tween()
 	tween.set_parallel(true)
 	tween.tween_property(
-		screen_flash,
-		"modulate:a",
-		0.0,
-		0.28
-	)
-	tween.tween_property(
 		light_beam,
 		"modulate:a",
 		0.0,
-		0.34
+		0.30
+	)
+	tween.tween_property(
+		inner_light_beam,
+		"modulate:a",
+		0.0,
+		0.22
 	)
 
 
@@ -157,19 +153,11 @@ func _update_visuals() -> void:
 		1.0
 	)
 
-	# This connection was missing. Without it, SleepyEyes always
-	# remained at its default target ratio of zero.
 	if sleepy_eyes != null:
 		sleepy_eyes.set_sleepiness_ratio(sleep_ratio)
 
-	if sleepiness < 35.0:
-		state_label.text = "AWAKE"
-	elif sleepiness < 70.0:
-		state_label.text = "DROWSY"
-	elif sleepiness < maximum_sleepiness:
-		state_label.text = "BARELY AWAKE"
-	else:
-		state_label.text = "ASLEEP"
+	if state_label != null:
+		state_label.visible = false
 
 
 func on_charged_shot_fired(charge_ratio: float) -> void:

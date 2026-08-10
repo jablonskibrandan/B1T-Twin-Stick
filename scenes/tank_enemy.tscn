@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://j0kswmyx1cyu"]
 
 [ext_resource type="Script" uid="uid://dn4n65xe4wctk" path="res://scripts/enemy.gd" id="1_oyqd1"]
+[ext_resource type="Texture2D" uid="uid://d0qv6p2prnmnx" path="res://art/enemies/Bat - simplified.png" id="2_1jugj"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dmehe"]
 radius = 38.0
@@ -13,11 +14,17 @@ maximum_health = 8
 move_speed = 55.0
 score_value = 300
 wake_amount = 14.0
+face_target = false
 
 [node name="Visual" type="Polygon2D" parent="." unique_id=1896683505]
+visible = false
 scale = Vector2(2, 2)
 color = Color(0, 0.14901961, 1, 1)
 polygon = PackedVector2Array(18, 0, 9, -18, -9, -18, -18, 0, -9, 18, 9, 18)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=458770106]
 shape = SubResource("CircleShape2D_dmehe")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1176737228]
+scale = Vector2(4.840002, 2.7774692)
+texture = ExtResource("2_1jugj")

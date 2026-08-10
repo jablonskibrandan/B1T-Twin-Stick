@@ -2,6 +2,9 @@ class_name SpreadShooterEnemy
 extends ChaserEnemy
 
 
+signal shot_fired
+
+
 enum AttackState {
 	MOVING,
 	TELEGRAPHING,
@@ -63,8 +66,7 @@ func _physics_process(delta: float) -> void:
 	var direction_to_player := to_player.normalized()
 	var distance_to_player := to_player.length()
 
-	if direction_to_player.length_squared() > 0.001:
-		rotation = direction_to_player.angle()
+	_update_facing(direction_to_player)
 
 	attack_state_remaining = maxf(
 		0.0,
@@ -193,6 +195,9 @@ func _fire_spread() -> void:
 
 	for projectile_direction: Vector2 in directions:
 		_spawn_projectile(projectile_direction)
+
+	# One event per three-projectile burst.
+	shot_fired.emit()
 
 
 func _spawn_projectile(

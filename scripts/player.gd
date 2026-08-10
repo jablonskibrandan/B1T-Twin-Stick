@@ -1,6 +1,7 @@
 class_name TwinStickPlayer
 extends CharacterBody2D
 
+signal normal_shot_fired()
 signal charged_shot_fired(charge_ratio: float)
 signal hit(sleep_damage: int)
 
@@ -174,6 +175,8 @@ func _try_normal_shot() -> void:
 		1,
 		0.0
 	)
+	
+	emit_signal("normal_shot_fired")
 
 
 func _update_charged_shot(delta: float) -> void:
@@ -326,16 +329,8 @@ func _update_charge_visual() -> void:
 		charge_ratio
 	)
 
-	aim_line.default_color = Color(
-		1.0,
-		0.86,
-		0.35,
-		0.9
-	).lerp(
-		Color.WHITE,
-		charge_ratio
-	)
-
+	# Always remain pure white.
+	aim_line.default_color = Color.WHITE
 
 func _reset_charged_shot() -> void:
 	charging_shot = false
@@ -346,12 +341,7 @@ func _reset_charged_shot() -> void:
 func _reset_charge_visual() -> void:
 	aim_line.width = 3.0
 	aim_line.scale = Vector2.ONE
-	aim_line.default_color = Color(
-		1.0,
-		0.858824,
-		0.352941,
-		0.9
-	)
+	aim_line.default_color = Color.WHITE
 
 
 func _keep_inside_arena() -> void:
