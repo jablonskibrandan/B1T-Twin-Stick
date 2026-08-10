@@ -4,7 +4,7 @@
 [ext_resource type="FontFile" uid="uid://bgdmrsfotl0ag" path="res://fonts/PressStart2P.ttf" id="2_font"]
 [ext_resource type="Texture2D" uid="uid://ci7raxvi6fopx" path="res://art/UI/Button Large.png" id="3_normal"]
 [ext_resource type="Texture2D" uid="uid://dbb51uyaspyc5" path="res://art/UI/Button Large - Pressed.png" id="4_pressed"]
-[ext_resource type="AudioStream" uid="uid://nm7e1k4nqwbn" path="res://music/Track 1C - Battle 30.wav" id="5_8ln24"]
+[ext_resource type="AudioStream" uid="uid://0ts5ckjrusl3" path="res://music/4_Menu.wav" id="5_rtw2f"]
 [ext_resource type="Texture2D" uid="uid://c80dsga5j1t1u" path="res://art/animations/eyes_closing/Eyes Closing1.png" id="6_rtw2f"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_normal_1"]
@@ -121,7 +121,7 @@ offset_right = 1213.0
 offset_bottom = 137.0
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 72
-text = "Gotta Stay Awake"
+text = "Hypnagogia"
 horizontal_alignment = 1
 
 [node name="FadeOverlay" type="ColorRect" parent="." unique_id=1086515824]
@@ -171,7 +171,7 @@ vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1452498582]
-stream = ExtResource("5_8ln24")
+stream = ExtResource("5_rtw2f")
 volume_db = -10.0
 autoplay = true
 

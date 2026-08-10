@@ -2,11 +2,24 @@ class_name GameSoundManager
 extends Node
 
 
+enum ChargePhase {
+	NONE,
+	INTRO,
+	SUSTAIN
+}
+
+
 @export_category("Player Sounds")
 
 @export var normal_shot_sound: AudioStream
-@export var charged_shot_sound: AudioStream
 @export var player_hit_sound: AudioStream
+
+
+@export_group("Charged Shot")
+
+@export var player_charge_sound: AudioStream
+@export var player_charge_sustain_sound: AudioStream
+@export var player_charge_release_sound: AudioStream
 
 
 @export_category("Enemy Sounds")
@@ -19,29 +32,51 @@ extends Node
 
 @export var upgrade_selected_sound: AudioStream
 
+## Played before the game-over screen appears.
+@export var game_over_sound: AudioStream
+
 
 @export_category("Settings")
 
 @export_range(1, 64, 1)
 var maximum_simultaneous_sounds: int = 32
 
+
+@export_group("Volumes")
+
 @export var normal_shot_volume_db: float = -6.0
-@export var charged_shot_volume_db: float = -2.0
+@export var player_hit_volume_db: float = 0.0
+
+@export var charge_volume_db: float = -3.0
+@export var charge_sustain_volume_db: float = -5.0
+@export var charge_release_volume_db: float = -2.0
+
 @export var enemy_death_volume_db: float = -3.0
 @export var enemy_shoot_volume_db: float = -5.0
-@export var player_hit_volume_db: float = 0.0
+
 @export var upgrade_selected_volume_db: float = -2.0
+@export var game_over_volume_db: float = 0.0
 
 
 @onready var sfx_player: AudioStreamPlayer = $SFXPlayer
+@onready var charge_player: AudioStreamPlayer = $ChargePlayer
+@onready var game_over_player: AudioStreamPlayer = $GameOverPlayer
 
 
 var polyphonic_playback: AudioStreamPlaybackPolyphonic
 
+var charging: bool = false
+var charge_phase: ChargePhase = ChargePhase.NONE
+
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+
 	var polyphonic_stream := AudioStreamPolyphonic.new()
-	polyphonic_stream.polyphony = maximum_simultaneous_sounds
+
+	polyphonic_stream.polyphony = (
+		maximum_simultaneous_sounds
+	)
 
 	sfx_player.stream = polyphonic_stream
 	sfx_player.play()
@@ -54,12 +89,28 @@ func _ready() -> void:
 	if polyphonic_playback == null:
 		push_error(
 			"SoundManager: Could not initialize "
-			+ "AudioStreamPlaybackPolyphonic."
+			+ "polyphonic playback."
 		)
+
+	if charge_player == null:
+		push_error(
+			"SoundManager: ChargePlayer is missing."
+		)
+		return
+
+	if game_over_player == null:
+		push_error(
+			"SoundManager: GameOverPlayer is missing."
+		)
+		return
+
+	charge_player.finished.connect(
+		_on_charge_player_finished
+	)
 
 
 # ============================================================
-# PLAYER EVENTS
+# PLAYER
 # ============================================================
 
 
@@ -67,25 +118,90 @@ func on_normal_shot_fired() -> void:
 	_play_sound(
 		normal_shot_sound,
 		normal_shot_volume_db,
-		randf_range(0.95, 1.05)
+		randf_range(
+			0.95,
+			1.05
+		)
 	)
+
+
+func on_charge_started() -> void:
+	_stop_charge_audio()
+
+	charging = true
+	charge_phase = ChargePhase.INTRO
+
+	if player_charge_sound == null:
+		_start_charge_sustain()
+		return
+
+	charge_player.stream = (
+		player_charge_sound
+	)
+
+	charge_player.volume_db = (
+		charge_volume_db
+	)
+
+	charge_player.play()
+
+
+func _on_charge_player_finished() -> void:
+	if not charging:
+		return
+
+	match charge_phase:
+		ChargePhase.INTRO:
+			_start_charge_sustain()
+
+		ChargePhase.SUSTAIN:
+			# Loop manually as a backup in case the
+			# imported sustain sound isn't looping.
+			charge_player.play()
+
+
+func _start_charge_sustain() -> void:
+	if not charging:
+		return
+
+	if player_charge_sustain_sound == null:
+		return
+
+	charge_phase = ChargePhase.SUSTAIN
+
+	charge_player.stop()
+
+	charge_player.stream = (
+		player_charge_sustain_sound
+	)
+
+	charge_player.volume_db = (
+		charge_sustain_volume_db
+	)
+
+	charge_player.play()
 
 
 func on_charged_shot_fired(
 	_charge_ratio: float
 ) -> void:
-	# If a separate charged-shot clip has not been assigned,
-	# reuse the regular shot sound instead of staying silent.
-	var sound := charged_shot_sound
+	charging = false
+	charge_phase = ChargePhase.NONE
 
-	if sound == null:
-		sound = normal_shot_sound
+	charge_player.stop()
 
 	_play_sound(
-		sound,
-		charged_shot_volume_db,
-		0.9
+		player_charge_release_sound,
+		charge_release_volume_db,
+		1.0
 	)
+
+
+func on_charge_cancelled() -> void:
+	charging = false
+	charge_phase = ChargePhase.NONE
+
+	charge_player.stop()
 
 
 func on_player_hit(
@@ -99,7 +215,7 @@ func on_player_hit(
 
 
 # ============================================================
-# ENEMY EVENTS
+# ENEMIES
 # ============================================================
 
 
@@ -111,7 +227,10 @@ func on_enemy_destroyed(
 	_play_sound(
 		enemy_death_sound,
 		enemy_death_volume_db,
-		randf_range(0.92, 1.08)
+		randf_range(
+			0.92,
+			1.08
+		)
 	)
 
 
@@ -119,12 +238,15 @@ func on_enemy_shot_fired() -> void:
 	_play_sound(
 		enemy_shoot_sound,
 		enemy_shoot_volume_db,
-		randf_range(0.96, 1.04)
+		randf_range(
+			0.96,
+			1.04
+		)
 	)
 
 
 # ============================================================
-# GAME EVENTS
+# GAME
 # ============================================================
 
 
@@ -138,29 +260,59 @@ func on_upgrade_selected(
 	)
 
 
+## Plays the game-over sting and does not return until
+## the sound has completely finished.
+func play_game_over_sound() -> void:
+	# Kill any charging sound that might still be active.
+	charging = false
+	charge_phase = ChargePhase.NONE
+	charge_player.stop()
+
+	if game_over_sound == null:
+		push_warning(
+			"SoundManager: Game Over Sound "
+			+ "has not been assigned."
+		)
+		return
+
+	game_over_player.stop()
+
+	game_over_player.stream = game_over_sound
+	game_over_player.volume_db = (
+		game_over_volume_db
+	)
+
+	game_over_player.play()
+
+	await game_over_player.finished
+
+
 # ============================================================
-# INTERNAL PLAYBACK
+# INTERNAL
 # ============================================================
+
+
+func _stop_charge_audio() -> void:
+	charge_player.stop()
+	charge_phase = ChargePhase.NONE
 
 
 func _play_sound(
 	audio_stream: AudioStream,
 	volume_db: float = 0.0,
 	pitch_scale: float = 1.0
-) -> void:
+) -> int:
 	if audio_stream == null:
-		push_warning(
-			"SoundManager: A requested sound has no AudioStream assigned."
+		return (
+			AudioStreamPlaybackPolyphonic.INVALID_ID
 		)
-		return
 
 	if polyphonic_playback == null:
-		push_warning(
-			"SoundManager: Polyphonic playback has not been initialized."
+		return (
+			AudioStreamPlaybackPolyphonic.INVALID_ID
 		)
-		return
 
-	polyphonic_playback.play_stream(
+	return polyphonic_playback.play_stream(
 		audio_stream,
 		0.0,
 		volume_db,

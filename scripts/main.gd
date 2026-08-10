@@ -12,19 +12,33 @@ extends Node2D
 @onready var score_label: Label = $HUD/ScoreLabel
 @onready var wave_label: Label = $HUD/WaveLabel
 @onready var sleep_label: Label = $HUD/SleepLabel
-@onready var announcement_label: Label = $HUD/AnnouncementLabel
+@onready var announcement_label: Label = (
+	$HUD/AnnouncementLabel
+)
 
-@onready var gameplay_flash: ColorRect = $HUD/GameplayFlash
+@onready var gameplay_flash: ColorRect = (
+	$HUD/GameplayFlash
+)
 
-@onready var game_over_panel: Panel = $HUD/GameOverPanel
+@onready var game_over_panel: Panel = (
+	$HUD/GameOverPanel
+)
+
 @onready var game_over_label: Label = (
 	$HUD/GameOverPanel/GameOverLabel
 )
 
-@onready var sound_manager: GameSoundManager = $SoundManager
-@onready var music_manager: MusicManager = $MusicManager
+@onready var sound_manager: GameSoundManager = (
+	$SoundManager
+)
 
-@onready var upgrade_shop: UpgradeShop = $HUD/UpgradeShop
+@onready var music_manager: MusicManager = (
+	$MusicManager
+)
+
+@onready var upgrade_shop: UpgradeShop = (
+	$HUD/UpgradeShop
+)
 
 
 var score: int = 0
@@ -42,21 +56,30 @@ func _ready() -> void:
 	_connect_wave_signals()
 	_connect_shop_signals()
 
-	kid_display.set_passive_sleep_enabled(false)
+	kid_display.set_passive_sleep_enabled(
+		false
+	)
 
 	_on_sleepiness_changed(
 		kid_display.sleepiness,
 		kid_display.maximum_sleepiness
 	)
 
-	# Make sure the music starts on the correct
-	# sleepiness state too.
 	music_manager.on_sleepiness_changed(
 		kid_display.sleepiness,
 		kid_display.maximum_sleepiness
 	)
 
 	score_label.text = "SCORE 000000"
+
+	# Make absolutely sure this isn't visible
+	# before a real game over occurs.
+	game_over_panel.visible = false
+
+
+# ============================================================
+# SIGNAL CONNECTIONS
+# ============================================================
 
 
 func _connect_player_signals() -> void:
@@ -75,6 +98,14 @@ func _connect_player_signals() -> void:
 func _connect_sound_signals() -> void:
 	player.normal_shot_fired.connect(
 		sound_manager.on_normal_shot_fired
+	)
+
+	player.charge_started.connect(
+		sound_manager.on_charge_started
+	)
+
+	player.charge_cancelled.connect(
+		sound_manager.on_charge_cancelled
 	)
 
 	player.charged_shot_fired.connect(
@@ -129,28 +160,38 @@ func _connect_wave_signals() -> void:
 		kid_display.set_passive_sleep_enabled
 	)
 
-	# This signal fires immediately when the upgrade
-	# shop is about to appear.
 	wave_manager.upgrade_shop_occurs.connect(
 		_on_upgrade_shop_opened
 	)
 
 
 func _connect_shop_signals() -> void:
-	# Your UpgradeShop already emits this after the
-	# player selects an upgrade and the shop closes.
 	upgrade_shop.shop_closed.connect(
 		_on_upgrade_shop_closed
 	)
 
 
-func _unhandled_input(event: InputEvent) -> void:
+# ============================================================
+# INPUT
+# ============================================================
+
+
+func _unhandled_input(
+	event: InputEvent
+) -> void:
 	if (
 		game_over
-		and event.is_action_pressed(&"restart")
+		and event.is_action_pressed(
+			&"restart"
+		)
 	):
 		get_tree().paused = false
 		get_tree().reload_current_scene()
+
+
+# ============================================================
+# ENEMY DEATH
+# ============================================================
 
 
 func _on_enemy_destroyed(
@@ -158,6 +199,9 @@ func _on_enemy_destroyed(
 	score_value: int,
 	wake_amount: float
 ) -> void:
+	if game_over:
+		return
+
 	score += score_value
 
 	score_label.text = (
@@ -208,6 +252,11 @@ func _flash_gameplay_screen() -> void:
 	)
 
 
+# ============================================================
+# SLEEPINESS
+# ============================================================
+
+
 func _on_sleepiness_changed(
 	current_sleepiness: float,
 	maximum_sleepiness: float
@@ -222,6 +271,17 @@ func _on_sleepiness_changed(
 		"SLEEP %03d%%"
 		% sleep_percentage
 	)
+
+
+func _on_kid_fell_asleep() -> void:
+	_end_game(
+		"YOU FELL ASLEEP"
+	)
+
+
+# ============================================================
+# WAVES
+# ============================================================
 
 
 func _on_wave_started(
@@ -271,9 +331,9 @@ func _show_announcement(
 	)
 
 
-# ----------------------------------------------------
-# MUSIC
-# ----------------------------------------------------
+# ============================================================
+# SHOP / MUSIC
+# ============================================================
 
 
 func _on_upgrade_shop_opened(
@@ -286,10 +346,9 @@ func _on_upgrade_shop_closed() -> void:
 	music_manager.on_shop_closed()
 
 
-func _on_kid_fell_asleep() -> void:
-	_end_game(
-		"YOU FELL ASLEEP"
-	)
+# ============================================================
+# GAME OVER
+# ============================================================
 
 
 func _end_game(
@@ -298,13 +357,45 @@ func _end_game(
 	if game_over:
 		return
 
+	# Set immediately so nothing can trigger another game over
+	# while we're waiting for the sting.
 	game_over = true
 
-	# Do this BEFORE pausing the game.
-	music_manager.on_game_over()
-
+	# Stop spawning / wave progression.
 	wave_manager.stop()
 
+	# Stop sleep from changing further.
+	kid_display.set_passive_sleep_enabled(
+		false
+	)
+
+	# Stop the player immediately.
+	# This also cancels an active charge sound.
+	player.set_controls_enabled(
+		false
+	)
+
+	# Do NOT show the game-over UI yet.
+	game_over_panel.visible = false
+
+	# Freeze the actual game.
+	get_tree().paused = true
+
+	# ------------------------------------------------
+	# GAME IS NOW COMPLETELY FROZEN.
+	# ------------------------------------------------
+
+	# Play the sting and wait for the entire sound.
+	await sound_manager.play_game_over_sound()
+
+	# ------------------------------------------------
+	# STING HAS FINISHED.
+	# ------------------------------------------------
+
+	# Start game-over music now.
+	music_manager.on_game_over()
+
+	# Build the game-over message.
 	game_over_label.text = (
 		"%s\n\n"
 		+ "FINAL SCORE: %06d\n\n"
@@ -314,9 +405,13 @@ func _end_game(
 		score
 	]
 
+	# Finally reveal everything.
 	game_over_panel.visible = true
 
-	get_tree().paused = true
+
+# ============================================================
+# INPUT SETUP
+# ============================================================
 
 
 func _ensure_input_actions() -> void:
@@ -444,7 +539,9 @@ func _add_key_action(
 	action: StringName,
 	keycode: Key
 ) -> void:
-	_ensure_action(action)
+	_ensure_action(
+		action
+	)
 
 	var event := InputEventKey.new()
 
@@ -464,7 +561,9 @@ func _add_mouse_button_action(
 	action: StringName,
 	button: MouseButton
 ) -> void:
-	_ensure_action(action)
+	_ensure_action(
+		action
+	)
 
 	var event := InputEventMouseButton.new()
 
@@ -485,7 +584,9 @@ func _add_joy_axis_action(
 	axis: JoyAxis,
 	axis_value: float
 ) -> void:
-	_ensure_action(action)
+	_ensure_action(
+		action
+	)
 
 	var event := InputEventJoypadMotion.new()
 
@@ -505,7 +606,9 @@ func _add_joy_axis_action(
 func _ensure_action(
 	action: StringName
 ) -> void:
-	if not InputMap.has_action(action):
+	if not InputMap.has_action(
+		action
+	):
 		InputMap.add_action(
 			action,
 			0.2

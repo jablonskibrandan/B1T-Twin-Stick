@@ -2,6 +2,8 @@ class_name TwinStickPlayer
 extends CharacterBody2D
 
 signal normal_shot_fired()
+signal charge_started()
+signal charge_cancelled()
 signal charged_shot_fired(charge_ratio: float)
 signal hit(sleep_damage: int)
 
@@ -183,6 +185,7 @@ func _update_charged_shot(delta: float) -> void:
 	if Input.is_action_just_pressed(&"charge_shot"):
 		charging_shot = true
 		current_charge_time = 0.0
+		charge_started.emit()
 		_update_charge_visual()
 
 	if not charging_shot:
@@ -202,6 +205,7 @@ func _update_charged_shot(delta: float) -> void:
 
 func _fire_charged_shot() -> void:
 	if bullet_scene == null:
+		charge_cancelled.emit()
 		_reset_charged_shot()
 		return
 
@@ -412,4 +416,8 @@ func set_controls_enabled(enabled: bool) -> void:
 
 	if not enabled:
 		velocity = Vector2.ZERO
+
+		if charging_shot:
+			charge_cancelled.emit()
+
 		_reset_charged_shot()

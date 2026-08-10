@@ -1,5 +1,5 @@
-TextureRect
 AudioStreamPlayer
+TextureRect
 Node
 Sprite2D
 Label
@@ -12,4 +12,3 @@ Node2D
 CollisionShape2D
 Polygon2D
 Area2D
-CollisionPolygon2D
