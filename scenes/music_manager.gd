@@ -9,6 +9,13 @@ enum MusicMode {
 }
 
 
+enum GameplayTrack {
+	AWAKE = 0,
+	DROWSY = 1,
+	VERY_SLEEPY = 2
+}
+
+
 @export_category("Gameplay Music")
 
 @export var awake_music: AudioStream
@@ -24,65 +31,119 @@ enum MusicMode {
 
 @export_category("Transition")
 
-## How long it takes to blend from one track to another.
-@export_range(0.1, 5.0, 0.1)
-var crossfade_duration: float = 1.25
+@export_range(0.05, 2.0, 0.05)
+var crossfade_duration: float = 0.30
 
-## Normal music volume.
 @export_range(-80.0, 0.0, 1.0)
-var music_volume_db: float = -8.0
+var music_volume_db: float = -10.0
 
 
-@onready var player_a: AudioStreamPlayer = $MusicPlayerA
-@onready var player_b: AudioStreamPlayer = $MusicPlayerB
+@onready var gameplay_player: AudioStreamPlayer = $MusicPlayerA
+@onready var special_player: AudioStreamPlayer = $MusicPlayerB
 
 
-var active_player: AudioStreamPlayer
-var inactive_player: AudioStreamPlayer
-
-var current_stream: AudioStream
-var current_gameplay_stream: AudioStream
+var synchronized_music: AudioStreamSynchronized
 
 var music_mode: MusicMode = MusicMode.GAMEPLAY
 
-var transition_tween: Tween
+var current_gameplay_track: GameplayTrack = (
+	GameplayTrack.AWAKE
+)
 
-## Position of the gameplay music when entering the shop.
-var saved_gameplay_position: float = 0.0
+var gameplay_transition_tween: Tween
+var special_transition_tween: Tween
+
+var game_over_started: bool = false
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 
-	active_player = player_a
-	inactive_player = player_b
+	_setup_synchronized_gameplay_music()
 
-	player_a.volume_db = music_volume_db
-	player_b.volume_db = -80.0
-
-	current_gameplay_stream = awake_music
-
-	_start_initial_music()
+	special_player.volume_linear = 0.0
 
 
-func _start_initial_music() -> void:
+# ============================================================
+# SETUP
+# ============================================================
+
+
+func _setup_synchronized_gameplay_music() -> void:
 	if awake_music == null:
-		push_warning(
-			"MusicManager: Awake Music has not been assigned."
+		push_error(
+			"MusicManager: Awake Music is not assigned."
 		)
 		return
 
-	active_player.stream = awake_music
-	active_player.volume_db = music_volume_db
-	active_player.play()
+	if drowsy_music == null:
+		push_error(
+			"MusicManager: Drowsy Music is not assigned."
+		)
+		return
 
-	current_stream = awake_music
-	current_gameplay_stream = awake_music
+	if very_sleepy_music == null:
+		push_error(
+			"MusicManager: Very Sleepy Music is not assigned."
+		)
+		return
+
+	# --------------------------------------------------------
+	# IMPORTANT:
+	#
+	# All three gameplay tracks are placed inside ONE
+	# AudioStreamSynchronized resource.
+	#
+	# Godot starts all three at exactly the same time.
+	#
+	# --------------------------------------------------------
+
+	synchronized_music = AudioStreamSynchronized.new()
+
+	synchronized_music.stream_count = 3
+
+	synchronized_music.set_sync_stream(
+		GameplayTrack.AWAKE,
+		awake_music
+	)
+
+	synchronized_music.set_sync_stream(
+		GameplayTrack.DROWSY,
+		drowsy_music
+	)
+
+	synchronized_music.set_sync_stream(
+		GameplayTrack.VERY_SLEEPY,
+		very_sleepy_music
+	)
+
+	# Awake starts audible.
+	synchronized_music.set_sync_stream_volume(
+		GameplayTrack.AWAKE,
+		0.0
+	)
+
+	# Other two are silent but PLAYING.
+	synchronized_music.set_sync_stream_volume(
+		GameplayTrack.DROWSY,
+		-80.0
+	)
+
+	synchronized_music.set_sync_stream_volume(
+		GameplayTrack.VERY_SLEEPY,
+		-80.0
+	)
+
+	gameplay_player.stream = synchronized_music
+
+	gameplay_player.volume_db = music_volume_db
+
+	gameplay_player.play()
 
 
-# ----------------------------------------------------
+# ============================================================
 # SLEEPINESS MUSIC
-# ----------------------------------------------------
+# ============================================================
 
 
 func on_sleepiness_changed(
@@ -92,71 +153,212 @@ func on_sleepiness_changed(
 	if maximum_sleepiness <= 0.0:
 		return
 
+	if synchronized_music == null:
+		return
+
 	var sleep_ratio := clampf(
-		current_sleepiness / maximum_sleepiness,
+		current_sleepiness
+		/ maximum_sleepiness,
 		0.0,
 		1.0
 	)
 
-	var desired_stream: AudioStream
+	var desired_track: GameplayTrack
 
 	if sleep_ratio < 0.33:
-		desired_stream = awake_music
+		desired_track = GameplayTrack.AWAKE
 
 	elif sleep_ratio < 0.66:
-		desired_stream = drowsy_music
+		desired_track = GameplayTrack.DROWSY
 
 	else:
-		desired_stream = very_sleepy_music
+		desired_track = (
+			GameplayTrack.VERY_SLEEPY
+		)
 
-	if desired_stream == null:
+	if desired_track == current_gameplay_track:
 		return
 
-	# Always remember what gameplay track should currently
-	# be active, even if the shop is open.
-	current_gameplay_stream = desired_stream
+	_crossfade_gameplay_track(
+		current_gameplay_track,
+		desired_track
+	)
 
-	# Do not replace shop or game-over music.
-	if music_mode != MusicMode.GAMEPLAY:
+	current_gameplay_track = desired_track
+
+
+# ============================================================
+# GAMEPLAY TRACK CROSSFADE
+# ============================================================
+
+
+func _crossfade_gameplay_track(
+	from_track: GameplayTrack,
+	to_track: GameplayTrack
+) -> void:
+	if synchronized_music == null:
 		return
 
-	# Sleep-state songs preserve the current song position.
-	_crossfade_to(
-		desired_stream,
+	if gameplay_transition_tween != null:
+		gameplay_transition_tween.kill()
+
+	# Force all non-relevant tracks silent first.
+	for index in range(3):
+		if (
+			index != from_track
+			and index != to_track
+		):
+			synchronized_music.set_sync_stream_volume(
+				index,
+				-80.0
+			)
+
+	gameplay_transition_tween = create_tween()
+
+	gameplay_transition_tween.set_pause_mode(
+		Tween.TWEEN_PAUSE_PROCESS
+	)
+
+	gameplay_transition_tween.set_parallel(
 		true
 	)
 
+	# Fade old layer out using linear amplitude.
+	gameplay_transition_tween.tween_method(
+		func(value: float) -> void:
+			_set_sync_volume_linear(
+				from_track,
+				value
+			),
+		1.0,
+		0.0,
+		crossfade_duration
+	)
 
-# ----------------------------------------------------
-# SHOP MUSIC
-# ----------------------------------------------------
+	# Fade new layer in at the SAME timeline position.
+	gameplay_transition_tween.tween_method(
+		func(value: float) -> void:
+			_set_sync_volume_linear(
+				to_track,
+				value
+			),
+		0.0,
+		1.0,
+		crossfade_duration
+	)
+
+	await gameplay_transition_tween.finished
+
+	_set_sync_volume_linear(
+		from_track,
+		0.0
+	)
+
+	_set_sync_volume_linear(
+		to_track,
+		1.0
+	)
+
+
+func _set_sync_volume_linear(
+	track: int,
+	linear_volume: float
+) -> void:
+	if synchronized_music == null:
+		return
+
+	linear_volume = clampf(
+		linear_volume,
+		0.0,
+		1.0
+	)
+
+	var volume_db: float
+
+	if linear_volume <= 0.0001:
+		volume_db = -80.0
+
+	else:
+		volume_db = linear_to_db(
+			linear_volume
+		)
+
+	synchronized_music.set_sync_stream_volume(
+		track,
+		volume_db
+	)
+
+
+# ============================================================
+# SHOP
+# ============================================================
 
 
 func on_shop_opened() -> void:
-	if music_mode == MusicMode.GAME_OVER:
+	if game_over_started:
 		return
 
 	if music_mode == MusicMode.SHOP:
 		return
 
-	# Remember exactly where the gameplay song was.
-	if active_player.playing:
-		saved_gameplay_position = (
-			active_player.get_playback_position()
-		)
-
 	music_mode = MusicMode.SHOP
 
-	# Shop music starts at the beginning.
-	_crossfade_to(
-		shop_music,
-		false,
-		0.0
+	if special_transition_tween != null:
+		special_transition_tween.kill()
+
+	if shop_music == null:
+		# Still pause gameplay music even if there is
+		# accidentally no shop music.
+		gameplay_player.stream_paused = true
+		return
+
+	special_player.stop()
+
+	special_player.stream = shop_music
+	special_player.volume_linear = 0.0
+	special_player.play()
+
+	var target_volume := db_to_linear(
+		music_volume_db
+	)
+
+	special_transition_tween = create_tween()
+
+	special_transition_tween.set_pause_mode(
+		Tween.TWEEN_PAUSE_PROCESS
+	)
+
+	special_transition_tween.set_parallel(
+		true
+	)
+
+	special_transition_tween.tween_property(
+		gameplay_player,
+		"volume_linear",
+		0.0,
+		crossfade_duration
+	)
+
+	special_transition_tween.tween_property(
+		special_player,
+		"volume_linear",
+		target_volume,
+		crossfade_duration
+	)
+
+	await special_transition_tween.finished
+
+	# Pause the synchronized battle tracks exactly where
+	# they are instead of saving/seeking a timestamp.
+	gameplay_player.stream_paused = true
+
+	gameplay_player.volume_linear = (
+		target_volume
 	)
 
 
 func on_shop_closed() -> void:
-	if music_mode == MusicMode.GAME_OVER:
+	if game_over_started:
 		return
 
 	if music_mode != MusicMode.SHOP:
@@ -164,120 +366,121 @@ func on_shop_closed() -> void:
 
 	music_mode = MusicMode.GAMEPLAY
 
-	# Return to whichever sleep-state song is currently
-	# appropriate, at the position where gameplay music
-	# stopped when the shop opened.
-	_crossfade_to(
-		current_gameplay_stream,
-		false,
-		saved_gameplay_position
+	if special_transition_tween != null:
+		special_transition_tween.kill()
+
+	# Resume all three synchronized battle layers at the
+	# exact position where they were paused.
+	gameplay_player.stream_paused = false
+	gameplay_player.volume_linear = 0.0
+
+	var target_volume := db_to_linear(
+		music_volume_db
 	)
 
+	special_transition_tween = create_tween()
 
-# ----------------------------------------------------
-# GAME OVER
-# ----------------------------------------------------
-
-
-func on_game_over() -> void:
-	if music_mode == MusicMode.GAME_OVER:
-		return
-
-	music_mode = MusicMode.GAME_OVER
-
-	# Game-over music always begins from the start.
-	_crossfade_to(
-		game_over_music,
-		false,
-		0.0
-	)
-
-
-# ----------------------------------------------------
-# CROSSFADE
-# ----------------------------------------------------
-
-
-func _crossfade_to(
-	new_stream: AudioStream,
-	keep_playback_position: bool = false,
-	forced_position: float = -1.0
-) -> void:
-	if new_stream == null:
-		return
-
-	# Don't restart the exact same track.
-	if new_stream == current_stream:
-		return
-
-	if transition_tween != null:
-		transition_tween.kill()
-
-	var playback_position := 0.0
-
-	# An explicitly supplied position takes priority.
-	if forced_position >= 0.0:
-		playback_position = forced_position
-
-	# Otherwise gameplay-state transitions inherit
-	# the current playback time.
-	elif (
-		keep_playback_position
-		and active_player.playing
-	):
-		playback_position = (
-			active_player.get_playback_position()
-		)
-
-	var outgoing_player := active_player
-	var incoming_player := inactive_player
-
-	incoming_player.stop()
-
-	incoming_player.stream = new_stream
-	incoming_player.volume_db = -80.0
-
-	# Start the incoming song at the correct timestamp.
-	incoming_player.play(
-		playback_position
-	)
-
-	current_stream = new_stream
-
-	transition_tween = create_tween()
-
-	# Music transitions should continue even when the
-	# SceneTree is paused by the shop/game over.
-	transition_tween.set_pause_mode(
+	special_transition_tween.set_pause_mode(
 		Tween.TWEEN_PAUSE_PROCESS
 	)
 
-	transition_tween.set_parallel(
+	special_transition_tween.set_parallel(
 		true
 	)
 
-	# Fade old music out.
-	transition_tween.tween_property(
-		outgoing_player,
-		"volume_db",
-		-80.0,
+	special_transition_tween.tween_property(
+		special_player,
+		"volume_linear",
+		0.0,
 		crossfade_duration
 	)
 
-	# Fade new music in.
-	transition_tween.tween_property(
-		incoming_player,
-		"volume_db",
-		music_volume_db,
+	special_transition_tween.tween_property(
+		gameplay_player,
+		"volume_linear",
+		target_volume,
 		crossfade_duration
 	)
 
-	await transition_tween.finished
+	await special_transition_tween.finished
 
-	outgoing_player.stop()
+	special_player.stop()
 
-	# Swap the players.
-	active_player = incoming_player
-	inactive_player = outgoing_player
+	special_player.volume_linear = 0.0
 
-	inactive_player.volume_db = -80.0
+	gameplay_player.volume_linear = (
+		target_volume
+	)
+
+
+# ============================================================
+# GAME OVER
+# ============================================================
+
+
+func on_game_over() -> void:
+	if game_over_started:
+		return
+
+	game_over_started = true
+	music_mode = MusicMode.GAME_OVER
+
+	if gameplay_transition_tween != null:
+		gameplay_transition_tween.kill()
+
+	if special_transition_tween != null:
+		special_transition_tween.kill()
+
+	# Make sure gameplay is not left paused from the shop.
+	gameplay_player.stream_paused = false
+
+	if game_over_music == null:
+		gameplay_player.stop()
+		return
+
+	special_player.stop()
+
+	special_player.stream = game_over_music
+	special_player.volume_linear = 0.0
+
+	special_player.play()
+
+	var target_volume := db_to_linear(
+		music_volume_db
+	)
+
+	special_transition_tween = create_tween()
+
+	special_transition_tween.set_pause_mode(
+		Tween.TWEEN_PAUSE_PROCESS
+	)
+
+	special_transition_tween.set_parallel(
+		true
+	)
+
+	special_transition_tween.tween_property(
+		gameplay_player,
+		"volume_linear",
+		0.0,
+		crossfade_duration
+	)
+
+	special_transition_tween.tween_property(
+		special_player,
+		"volume_linear",
+		target_volume,
+		crossfade_duration
+	)
+
+	await special_transition_tween.finished
+
+	gameplay_player.stop()
+
+	gameplay_player.volume_linear = (
+		target_volume
+	)
+
+	special_player.volume_linear = (
+		target_volume
+	)
